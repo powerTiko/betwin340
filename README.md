@@ -2,364 +2,378 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Bet&amp;win — win340app</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bet&amp;Win — صفحة الواب</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
-    :root {
-      --bg: #0b0f17;
-      --card: #131a26;
-      --card-2: #1a2436;
-      --text: #f3f6fb;
-      --muted: #94a3b8;
-      --accent: #22c55e;
-      --accent-2: #3b82f6;
-      --danger: #ef4444;
-      --border: rgba(255, 255, 255, 0.08);
-    }
-
     * {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
+      font-family: system-ui, -apple-system, sans-serif;
     }
 
     body {
       margin: 0;
-      padding: 14px;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
+      background: #0b1020;
+      color: #f1f5f9;
+      padding: 16px;
     }
 
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
+    .page-wrap {
+      max-width: 480px;
+      margin: 0 auto;
     }
 
-    .brand {
-      font-weight: 800;
-      font-size: 18px;
-      letter-spacing: 0.3px;
+    .main-card {
+      background: #131c31;
+      border: 1px solid #243454;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
     }
 
-    .brand span {
-      color: var(--accent);
+    .main-title {
+      margin: 0 0 8px;
+      font-size: 20px;
     }
 
-    .balance-box {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 12px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .section-title {
+    .main-desc {
+      margin: 0 0 14px;
       font-size: 14px;
-      color: var(--muted);
-      margin: 12px 0 8px;
-      font-weight: 700;
+      color: #94a3b8;
+      line-height: 1.6;
     }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+    .toggle-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 12px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toggle-btn:hover {
+      background: #1d4ed8;
+    }
+
+    #crash-section {
+      display: none;
+      max-width: 480px;
+      margin: 0 auto;
+      background: #16213e;
+      color: #f0f4f8;
+      border: 1px solid #28385e;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    #crash-section.is-open {
+      display: block;
+    }
+
+    .crash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 12px;
     }
 
-    .teams {
+    .crash-top {
+      flex: 1;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-weight: 700;
-      font-size: 15px;
-      margin-bottom: 10px;
-    }
-
-    .vs {
-      font-size: 12px;
-      color: var(--muted);
-      background: var(--card-2);
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-
-    .odds-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .odd-btn {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: #0f172a;
+      padding: 10px 12px;
       border-radius: 10px;
-      padding: 10px 6px;
-      cursor: pointer;
       font-weight: 700;
-      font-size: 13px;
-      transition: 0.15s ease;
+      margin-left: 8px;
     }
 
-    .odd-btn.active {
-      background: var(--accent-2);
-      border-color: var(--accent-2);
-      color: #fff;
+    .crash-bal {
+      color: #38bdf8;
     }
 
-    .crash-bar {
+    .close-crash-btn {
+      padding: 10px 12px;
+      border: none;
+      border-radius: 10px;
+      background: #334155;
+      color: #f8fafc;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .crash-screen {
+      height: 175px;
+      background: radial-gradient(circle at bottom left, #1d3557, #0b1020);
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
+      justify-content: center;
+      margin-bottom: 12px;
+      border: 1px solid #2b3a67;
     }
 
     .crash-mult {
-      font-size: 22px;
+      font-size: 38px;
       font-weight: 800;
-      color: var(--accent);
+      color: #4ade80;
+      z-index: 2;
     }
 
-    .stakes-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin: 10px 0;
+    .crash-mult.is-crashed {
+      color: #f87171;
     }
 
-    .stake-btn {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 8px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .stake-btn.active {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    input[type="number"] {
-      width: 100%;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .summary {
-      display: flex;
-      justify-content: space-between;
+    .crash-status {
       font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 12px;
+      color: #cbd5e1;
+      margin-top: 4px;
+      z-index: 2;
     }
 
-    .summary strong {
-      color: var(--text);
+    .crash-plane {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      font-size: 26px;
+      transition: transform 0.1s linear;
     }
 
-    .submit-btn {
+    .crash-controls {
+      display: grid;
+      gap: 10px;
+    }
+
+    #crash-section input {
       width: 100%;
-      background: var(--accent);
-      color: #07130b;
-      border: none;
-      border-radius: 12px;
-      padding: 13px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #fff;
       font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
     }
 
-    .status-msg {
+    .crash-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    #crashStartBtn {
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #22c55e;
+      color: #052e16;
+    }
+
+    #crashCashBtn {
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #f59e0b;
+      color: #271600;
+    }
+
+    #crash-section button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    #crashLog {
       margin-top: 10px;
       font-size: 13px;
+      color: #94a3b8;
       text-align: center;
-      color: var(--muted);
       min-height: 18px;
     }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="brand">Bet<span>&amp;win</span></div>
-    <div class="balance-box">الرصيد: <span id="balanceVal">1000.00</span></div>
-  </div>
-
-  <div class="section-title">المباريات المفتوحة</div>
-  <div id="matchesList"></div>
-
-  <div class="section-title">لعبة سريعة (Crash)</div>
-  <div class="card">
-    <div class="crash-bar">
-      <span>مضاعف الجولة الحالية</span>
-      <span class="crash-mult" id="crashMult">1.85x</span>
-    </div>
-    <button class="odd-btn" id="crashPickBtn" style="width: 100%;" onclick="selectCrash()">
-      اختيار Crash (1.85x)
-    </button>
-  </div>
-
-  <div class="section-title">قسيمة الرهان</div>
-  <div class="card">
-    <div class="stakes-row">
-      <button class="stake-btn" onclick="setStake(50, this)">50</button>
-      <button class="stake-btn active" onclick="setStake(100, this)">100</button>
-      <button class="stake-btn" onclick="setStake(250, this)">250</button>
-      <button class="stake-btn" onclick="setStake(500, this)">500</button>
+  <div class="page-wrap">
+    <!-- محتوى الصفحة الرئيسي -->
+    <div class="main-card">
+      <h1 class="main-title">⚽ Bet&amp;Win</h1>
+      <p class="main-desc">
+        مرحباً بك في صفحة الواب. اضغط على زر لعبة الطائرة أدناه لفتحها وقت الحاجة دون أن تشغل مساحة دائمة أعلى الصفحة.
+      </p>
+      <button type="button" class="toggle-btn" id="toggleCrashBtn" onclick="toggleCrashGame()">
+        ✈️ لعبة الطائرة
+      </button>
     </div>
 
-    <input id="amountInput" type="number" min="1" step="1" value="100" oninput="syncAmountFromInput()" />
+    <!-- قسم لعبة الطائرة المخفي افتراضياً -->
+    <section id="crash-section" aria-label="لعبة الطائرة">
+      <div class="crash-header">
+        <div class="crash-top">
+          <span>✈️ لعبة الطائرة</span>
+          <span class="crash-bal">الرصيد: <span id="crashBalance">1000.00</span></span>
+        </div>
+        <button type="button" class="close-crash-btn" onclick="toggleCrashGame(false)">إخفاء</button>
+      </div>
 
-    <div class="summary">
-      <span>الاختيار: <strong id="selectedLabel">لم يُحدد</strong></span>
-      <span>الربح المتوقع: <strong id="payoutVal">0.00</strong></span>
-    </div>
+      <div class="crash-screen">
+        <div class="crash-plane" id="crashPlane">✈️</div>
+        <div class="crash-mult" id="crashMult">1.00x</div>
+        <div class="crash-status" id="crashStatus">أدخل المبلغ ثم اضغط إقلاع</div>
+      </div>
 
-    <button class="submit-btn" onclick="submitBet()">تأكيد وإرسال الرهان</button>
-    <div class="status-msg" id="statusMsg"></div>
+      <div class="crash-controls">
+        <input type="number" id="crashStake" value="50" min="1" step="1" placeholder="مبلغ الرهان" />
+        <div class="crash-btns">
+          <button type="button" id="crashStartBtn" onclick="crashStartRound()">🚀 إقلاع</button>
+          <button type="button" id="crashCashBtn" onclick="crashCashOut()" disabled>💸 سحب</button>
+        </div>
+      </div>
+
+      <div id="crashLog"></div>
+    </section>
   </div>
 
   <script>
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
+    (() => {
+      const tgApp = window.Telegram?.WebApp;
+      if (tgApp) tgApp.expand();
 
-    const params = new URLSearchParams(window.location.search);
-    const initialBalance = parseFloat(params.get("balance"));
-    let balance = !isNaN(initialBalance) && initialBalance >= 0 ? initialBalance : 1000.0;
-    let stake = 100.0;
-    let selectedBet = null;
+      let bal = Number(localStorage.getItem("betwin_crash_bal") || 1000);
+      let active = false;
+      let mult = 1.00;
+      let crashAt = 1.00;
+      let bet = 0;
+      let loopId = null;
 
-    const matches = [
-      { id: "m1", teamA: "Real Madrid", teamB: "Barcelona", odds: { "1": 2.10, "X": 3.40, "2": 3.10 } },
-      { id: "m2", teamA: "Arsenal", teamB: "Liverpool", odds: { "1": 2.45, "X": 3.30, "2": 2.75 } }
-    ];
+      const sectionEl = document.getElementById("crash-section");
+      const toggleBtn = document.getElementById("toggleCrashBtn");
+      const balEl = document.getElementById("crashBalance");
+      const multEl = document.getElementById("crashMult");
+      const statusEl = document.getElementById("crashStatus");
+      const planeEl = document.getElementById("crashPlane");
+      const stakeEl = document.getElementById("crashStake");
+      const startBtn = document.getElementById("crashStartBtn");
+      const cashBtn = document.getElementById("crashCashBtn");
+      const logEl = document.getElementById("crashLog");
 
-    function updateHeaderAndSummary() {
-      document.getElementById("balanceVal").textContent = balance.toFixed(2);
-      const labelEl = document.getElementById("selectedLabel");
-      const payoutEl = document.getElementById("payoutVal");
+      window.toggleCrashGame = function (forceState) {
+        const shouldOpen = typeof forceState === "boolean"
+          ? forceState
+          : !sectionEl.classList.contains("is-open");
 
-      if (!selectedBet) {
-        labelEl.textContent = "لم يُحدد";
-        payoutEl.textContent = "0.00";
-        return;
+        sectionEl.classList.toggle("is-open", shouldOpen);
+        toggleBtn.textContent = shouldOpen ? "🔽 إغلاق لعبة الطائرة" : "✈️ لعبة الطائرة";
+      };
+
+      function syncBal() {
+        bal = Math.max(0, Number(bal.toFixed(2)));
+        balEl.textContent = bal.toFixed(2);
+        localStorage.setItem("betwin_crash_bal", String(bal));
       }
 
-      labelEl.textContent = `${selectedBet.title} (${selectedBet.choice}) @ ${selectedBet.odd.toFixed(2)}`;
-      const validStake = isNaN(stake) || stake <= 0 ? 0 : stake;
-      payoutEl.textContent = (validStake * selectedBet.odd).toFixed(2);
-    }
-
-    function renderMatches() {
-      const container = document.getElementById("matchesList");
-      container.innerHTML = "";
-
-      matches.forEach((m) => {
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="teams">
-            <span>${m.teamA}</span>
-            <span class="vs">VS</span>
-            <span>${m.teamB}</span>
-          </div>
-          <div class="odds-grid">
-            <button class="odd-btn" data-key="${m.id}_1" onclick="selectMatch('${m.id}', '${m.teamA} vs ${m.teamB}', '1', ${m.odds["1"]}, this)">1 (${m.odds["1"].toFixed(2)})</button>
-            <button class="odd-btn" data-key="${m.id}_X" onclick="selectMatch('${m.id}', '${m.teamA} vs ${m.teamB}', 'X', ${m.odds["X"]}, this)">X (${m.odds["X"].toFixed(2)})</button>
-            <button class="odd-btn" data-key="${m.id}_2" onclick="selectMatch('${m.id}', '${m.teamA} vs ${m.teamB}', '2', ${m.odds["2"]}, this)">2 (${m.odds["2"].toFixed(2)})</button>
-          </div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    function clearActiveSelections() {
-      document.querySelectorAll(".odd-btn").forEach((btn) => btn.classList.remove("active"));
-    }
-
-    function selectMatch(matchId, title, choice, odd, btnEl) {
-      clearActiveSelections();
-      btnEl.classList.add("active");
-      selectedBet = { match_id: matchId, title, choice, odd };
-      updateHeaderAndSummary();
-    }
-
-    function selectCrash() {
-      clearActiveSelections();
-      const btn = document.getElementById("crashPickBtn");
-      btn.classList.add("active");
-      selectedBet = { match_id: "crash", title: "Crash Round", choice: "CASH_OUT", odd: 1.85 };
-      updateHeaderAndSummary();
-    }
-
-    function setStake(val, btnEl) {
-      stake = val;
-      document.getElementById("amountInput").value = val;
-      document.querySelectorAll(".stake-btn").forEach((b) => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-      updateHeaderAndSummary();
-    }
-
-    function syncAmountFromInput() {
-      const val = parseFloat(document.getElementById("amountInput").value);
-      stake = !isNaN(val) && val > 0 ? val : 0;
-      updateHeaderAndSummary();
-    }
-
-    function submitBet() {
-      const statusEl = document.getElementById("statusMsg");
-      if (!selectedBet) {
-        statusEl.textContent = "اختر مباراة أو Crash أولاً.";
-        return;
-      }
-      if (!stake || stake <= 0) {
-        statusEl.textContent = "أدخل مبلغاً صحيحاً أكبر من 0.";
-        return;
-      }
-      if (stake > balance) {
-        statusEl.textContent = "الرصيد غير كافٍ.";
-        return;
+      function pickCrashPoint() {
+        const r = Math.random();
+        if (r < 0.10) return Number((1.00 + Math.random() * 0.20).toFixed(2));
+        if (r < 0.65) return Number((1.21 + Math.random() * 1.40).toFixed(2));
+        if (r < 0.90) return Number((2.61 + Math.random() * 3.00).toFixed(2));
+        return Number((5.61 + Math.random() * 6.50).toFixed(2));
       }
 
-      const payload = JSON.stringify({
-        match_id: selectedBet.match_id,
-        choice: selectedBet.choice,
-        amount: stake,
-        odd: selectedBet.odd
-      });
-
-      if (tg && typeof tg.sendData === "function") {
-        tg.sendData(payload);
-        statusEl.textContent = "تم إرسال الرهان إلى البوت...";
-      } else {
-        statusEl.textContent = "تم تجهيز الرهان (افتح من تيليغرام للإرسال): " + payload;
+      function sendToBot(payload) {
+        if (tgApp && tgApp.initDataUnsafe?.user) {
+          tgApp.sendData(JSON.stringify(payload));
+        }
       }
-    }
 
-    renderMatches();
-    updateHeaderAndSummary();
+      window.crashStartRound = function () {
+        if (active) return;
+        bet = Number(stakeEl.value);
+        if (!bet || bet <= 0 || bet > bal) {
+          logEl.textContent = "❌ مبلغ غير صالح أو يتجاوز الرصيد.";
+          return;
+        }
+
+        bal -= bet;
+        syncBal();
+        active = true;
+        mult = 1.00;
+        crashAt = pickCrashPoint();
+
+        startBtn.disabled = true;
+        cashBtn.disabled = false;
+        stakeEl.disabled = true;
+        multEl.classList.remove("is-crashed");
+        multEl.textContent = "1.00x";
+        planeEl.style.transform = "translate(0px, 0px) rotate(0deg)";
+        statusEl.textContent = "الطائرة في الجو... اسحب قبل السقوط!";
+        logEl.textContent = "";
+
+        loopId = setInterval(() => {
+          const step = mult < 2 ? 0.03 : mult < 4 ? 0.06 : 0.11;
+          mult = Number((mult + step).toFixed(2));
+          multEl.textContent = mult.toFixed(2) + "x";
+
+          const move = Math.min((mult - 1) * 32, 120);
+          planeEl.style.transform = `translate(${move}px, -${move * 0.6}px) rotate(-18deg)`;
+
+          if (mult >= crashAt) {
+            clearInterval(loopId);
+            active = false;
+            cashBtn.disabled = true;
+            startBtn.disabled = false;
+            stakeEl.disabled = false;
+            multEl.textContent = crashAt.toFixed(2) + "x";
+            multEl.classList.add("is-crashed");
+            statusEl.textContent = `💥 سقطت الطائرة عند ${crashAt.toFixed(2)}x`;
+            logEl.textContent = `خسرت ${bet.toFixed(2)} — الرصيد: ${bal.toFixed(2)}`;
+
+            sendToBot({
+              type: "crash_loss",
+              stake: bet,
+              crashAt: crashAt,
+              balance: bal
+            });
+          }
+        }, 100);
+      };
+
+      window.crashCashOut = function () {
+        if (!active) return;
+        clearInterval(loopId);
+        active = false;
+
+        const win = Number((bet * mult).toFixed(2));
+        bal += win;
+        syncBal();
+
+        cashBtn.disabled = true;
+        startBtn.disabled = false;
+        stakeEl.disabled = false;
+        statusEl.textContent = `✅ سحبت على ${mult.toFixed(2)}x`;
+        logEl.textContent = `ربحت ${win.toFixed(2)} — الرصيد: ${bal.toFixed(2)}`;
+
+        sendToBot({
+          type: "crash_win",
+          stake: bet,
+          multiplier: mult,
+          winAmount: win,
+          balance: bal
+        });
+      };
+
+      syncBal();
+    })();
   </script>
 </body>
 </html>
