@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bet&amp;Win Pro — منصة الرهان والألعاب</title>
+  <title>Bet&amp;Win Pro — منصة الرهان والألعاب (SXF)</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -37,11 +37,11 @@
         radial-gradient(circle at 88% 16%, rgba(16, 185, 129, 0.09), transparent 36%),
         var(--bg-canvas);
       color: var(--ink);
-      padding: 16px 14px 36px;
+      padding: 16px 14px 40px;
     }
 
     .app-shell {
-      max-width: 500px;
+      max-width: 520px;
       margin: 0 auto;
     }
 
@@ -66,6 +66,7 @@
       display: flex;
       align-items: center;
       gap: 9px;
+      flex-wrap: wrap;
     }
 
     .brand-mark {
@@ -82,9 +83,8 @@
 
     .brand-name {
       margin: 0;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
-      letter-spacing: -0.2px;
     }
 
     .badge-pro {
@@ -102,9 +102,9 @@
       background: var(--bg-input);
       border: 1px solid var(--line-strong);
       color: var(--sky);
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 10px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
@@ -112,53 +112,59 @@
 
     .subtitle {
       margin: 0 0 14px;
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--ink-muted);
       line-height: 1.6;
     }
 
-    .toolbar-grid {
+    .toolbar-3col {
       display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
     }
 
     .btn-launch {
-      padding: 12px 14px;
+      padding: 11px 10px;
       border: none;
       border-radius: 11px;
       background: linear-gradient(135deg, #2563eb, #0284c7);
       color: #ffffff;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      transition: filter 0.15s ease, transform 0.1s ease;
+      gap: 6px;
     }
 
-    .btn-launch:hover {
-      filter: brightness(1.08);
-    }
-
-    .btn-launch:active {
-      transform: scale(0.99);
+    .btn-penalty-open {
+      padding: 11px 10px;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 11px;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--emerald-hi);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
     .btn-audio {
-      padding: 12px 13px;
+      padding: 11px 11px;
       border-radius: 11px;
       border: 1px solid var(--line);
       background: var(--bg-input);
       color: var(--ink);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
 
     .btn-audio.is-muted {
@@ -166,14 +172,14 @@
       border-color: rgba(248, 113, 113, 0.35);
     }
 
-    /* قسم لعبة الطائرة (مخفي افتراضياً حتى الضغط على زر الفتح) */
-    #crash-panel {
+    /* الأقسام القابلة للفتح والإغلاق */
+    .collapsible-panel {
       display: none;
       border-color: var(--line-strong);
       background: linear-gradient(180deg, #152038 0%, #0d1424 100%);
     }
 
-    #crash-panel.is-open {
+    .collapsible-panel.is-open {
       display: block;
       animation: revealPanel 0.2s ease;
     }
@@ -193,7 +199,7 @@
 
     .panel-title {
       margin: 0;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
@@ -211,8 +217,39 @@
       cursor: pointer;
     }
 
+    /* شريط الجولات الأخيرة في لعبة الكراش */
+    .history-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    .history-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--line);
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .history-tag.high {
+      color: var(--emerald-hi);
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .history-tag.low {
+      color: var(--crimson-hi);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
     .flight-deck {
-      height: 185px;
+      height: 180px;
       border-radius: 13px;
       border: 1px solid rgba(56, 189, 248, 0.2);
       background:
@@ -230,20 +267,15 @@
     }
 
     .mult-display {
-      font-size: 40px;
+      font-size: 38px;
       font-weight: 900;
       color: var(--emerald-hi);
       font-variant-numeric: tabular-nums;
       z-index: 2;
     }
 
-    .mult-display.state-crash {
-      color: var(--crimson-hi);
-    }
-
-    .mult-display.state-cash {
-      color: var(--amber);
-    }
+    .mult-display.state-crash { color: var(--crimson-hi); }
+    .mult-display.state-cash { color: var(--amber); }
 
     .flight-caption {
       margin-top: 6px;
@@ -268,16 +300,31 @@
       transition: transform 0.09s linear;
     }
 
+    .grid-2inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .field-wrap label {
+      display: block;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
     .input-field {
       width: 100%;
-      padding: 11px 12px;
+      padding: 10px 11px;
       border-radius: 10px;
       border: 1px solid var(--line);
       background: var(--bg-input);
       color: var(--ink);
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
-      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
     }
 
     .input-field:focus {
@@ -311,6 +358,40 @@
       font-weight: 800;
       font-size: 14px;
       cursor: pointer;
+    }
+
+    /* لعبة ركلات الترجيح */
+    .goal-box {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.14), rgba(6, 10, 20, 0.94));
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      border-radius: 13px;
+      padding: 14px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .goal-posts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .zone-btn {
+      padding: 12px 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: var(--bg-input);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.14s ease, transform 0.1s ease;
+    }
+
+    .zone-btn:hover {
+      background: rgba(37, 99, 235, 0.26);
+      border-color: var(--sky);
     }
 
     button:disabled {
@@ -390,27 +471,95 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .slip-list {
-      margin-top: 12px;
+    .bets-section-head {
+      margin-top: 14px;
       border-top: 1px solid var(--line);
-      padding-top: 10px;
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .bets-section-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .settle-mini-btns {
+      display: flex;
+      gap: 5px;
+    }
+
+    .btn-sim-win {
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--emerald-hi);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sim-lose {
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      background: rgba(239, 68, 68, 0.14);
+      color: var(--crimson-hi);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .slip-list {
       display: grid;
-      gap: 6px;
+      gap: 7px;
     }
 
     .slip-row {
       font-size: 12.5px;
-      background: rgba(16, 185, 129, 0.09);
-      border: 1px solid rgba(16, 185, 129, 0.24);
-      color: #d1fae5;
-      padding: 8px 10px;
-      border-radius: 9px;
+      background: var(--bg-input);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 9px 11px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag-status {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .tag-pending {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--amber);
+    }
+
+    .tag-won {
+      background: rgba(16, 185, 129, 0.18);
+      color: var(--emerald-hi);
+    }
+
+    .tag-lost {
+      background: rgba(239, 68, 68, 0.18);
+      color: var(--crimson-hi);
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- الهيدر الرئيسي وزر فتح لعبة الطائرة -->
+    <!-- الهيدر الرئيسي -->
     <header class="panel">
       <div class="top-header">
         <div class="brand-group">
@@ -421,47 +570,50 @@
             </svg>
           </span>
           <h1 class="brand-name">Bet&amp;Win</h1>
-          <span class="badge-pro">PRO</span>
+          <span class="badge-pro">SXF</span>
         </div>
-        <div class="wallet-box">الرصيد: <span id="balHeader">1000.00</span></div>
+        <div class="wallet-box"><span id="balHeader">1000.00</span> SXF</div>
       </div>
 
       <p class="subtitle">
-        اختر نتيجتك في المباريات مباشرة، أو افتح لعبة الطائرة بالصوت عند الحاجة.
+        العملة: <strong>Saxo Frenc (SXF)</strong> — راهن على المباريات أو افتح لعبة الطائرة وركلات الترجيح عند الحاجة.
       </p>
 
-      <div class="toolbar-grid">
-        <button type="button" class="btn-launch" id="openCrashBtn" onclick="toggleCrashPanel()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+      <div class="toolbar-3col">
+        <button type="button" class="btn-launch" id="openCrashBtn" onclick="togglePanel('crash-panel', 'openCrashLabel', 'لعبة الطائرة')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <path d="M22 2L11 13"></path>
             <path d="M22 2l-7 20-4-9-9-4 20-7z"></path>
           </svg>
           <span id="openCrashLabel">لعبة الطائرة</span>
         </button>
 
+        <button type="button" class="btn-penalty-open" id="openPenaltyBtn" onclick="togglePanel('penalty-panel', 'openPenaltyLabel', 'ركلات الترجيح')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15 15"></polyline>
+          </svg>
+          <span id="openPenaltyLabel">ركلات الترجيح</span>
+        </button>
+
         <button type="button" class="btn-audio" id="audioToggleBtn" onclick="toggleAudio()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
           </svg>
-          <span id="audioLabel">الصوت: مفعل</span>
+          <span id="audioLabel">صوت: مفعل</span>
         </button>
       </div>
     </header>
 
     <!-- قسم لعبة الطائرة (مخفي افتراضياً) -->
-    <section id="crash-panel" class="panel" aria-label="لعبة الطائرة">
+    <section id="crash-panel" class="panel collapsible-panel" aria-label="لعبة الطائرة">
       <div class="panel-head">
-        <h2 class="panel-title">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <path d="M22 2L11 13"></path>
-            <path d="M22 2l-7 20-4-9-9-4 20-7z"></path>
-          </svg>
-          <span>كراش الطائرة</span>
-        </h2>
-        <button type="button" class="btn-hide" onclick="toggleCrashPanel(false)">إخفاء</button>
+        <h2 class="panel-title">كراش الطائرة</h2>
+        <button type="button" class="btn-hide" onclick="togglePanel('crash-panel', 'openCrashLabel', 'لعبة الطائرة', false)">إخفاء</button>
       </div>
+
+      <div class="history-strip" id="crashHistoryStrip" aria-label="نتائج الجولات السابقة"></div>
 
       <div class="flight-deck">
         <div class="craft-marker" id="craftMarker" aria-hidden="true">
@@ -474,7 +626,16 @@
         <div class="flight-caption" id="flightCaption">أدخل المبلغ ثم اضغط إقلاع</div>
       </div>
 
-      <input type="number" id="crashStake" class="input-field" value="50" min="1" step="1" placeholder="مبلغ رهان الطائرة" />
+      <div class="grid-2inputs">
+        <div class="field-wrap">
+          <label for="crashStake">مبلغ الرهان (SXF)</label>
+          <input type="number" id="crashStake" class="input-field" value="50" min="1" step="1" />
+        </div>
+        <div class="field-wrap">
+          <label for="autoCashoutInput">سحب تلقائي (اختياري)</label>
+          <input type="number" id="autoCashoutInput" class="input-field" placeholder="مثال: 1.80" min="1.05" step="0.05" />
+        </div>
+      </div>
 
       <div class="crash-btn-pair">
         <button type="button" class="btn-takeoff" id="takeoffBtn" onclick="startCrashRound()">إقلاع</button>
@@ -484,41 +645,73 @@
       <div class="feedback-line" id="crashFeedback"></div>
     </section>
 
+    <!-- لعبة إضافية: ركلات الترجيح (مخفية افتراضياً) -->
+    <section id="penalty-panel" class="panel collapsible-panel" aria-label="ركلات الترجيح">
+      <div class="panel-head">
+        <h2 class="panel-title">ركلات الترجيح (مضاعف 1.90x)</h2>
+        <button type="button" class="btn-hide" onclick="togglePanel('penalty-panel', 'openPenaltyLabel', 'ركلات الترجيح', false)">إخفاء</button>
+      </div>
+
+      <div class="goal-box">
+        <div style="font-size: 13px; color: #cbd5e1;">اختر زاوية التسديد لتجاوز الحارس</div>
+        <div class="goal-posts">
+          <button type="button" class="zone-btn" onclick="shootPenalty('left')">الزاوية اليسرى</button>
+          <button type="button" class="zone-btn" onclick="shootPenalty('center')">الوسط</button>
+          <button type="button" class="zone-btn" onclick="shootPenalty('right')">الزاوية اليمنى</button>
+        </div>
+      </div>
+
+      <div class="field-wrap" style="margin-bottom: 8px;">
+        <label for="penaltyStake">مبلغ الركلة (SXF)</label>
+        <input type="number" id="penaltyStake" class="input-field" value="30" min="1" step="1" />
+      </div>
+
+      <div class="feedback-line" id="penaltyFeedback"></div>
+    </section>
+
     <!-- قسم رهان المباريات -->
     <section class="panel" aria-label="رهان المباريات">
       <div class="panel-head">
-        <h2 class="panel-title">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <circle cx="12" cy="12" r="2.5"></circle>
-          </svg>
-          <span>رهان المباريات</span>
-        </h2>
-        <span class="wallet-box">الرصيد: <span id="balMatches">1000.00</span></span>
+        <h2 class="panel-title">رهان المباريات</h2>
+        <span class="wallet-box"><span id="balMatches">1000.00</span> SXF</span>
       </div>
 
-      <input type="number" id="matchStake" class="input-field" value="50" min="1" step="1" placeholder="مبلغ الرهان على المباراة" />
+      <div class="field-wrap" style="margin-bottom: 10px;">
+        <label for="matchStake">مبلغ الرهان على المباراة (SXF)</label>
+        <input type="number" id="matchStake" class="input-field" value="50" min="1" step="1" />
+      </div>
 
       <div id="fixturesList"></div>
       <div class="feedback-line" id="matchFeedback"></div>
+
+      <div class="bets-section-head">
+        <span class="bets-section-title">رهاناتي وحالة التذاكر</span>
+        <div class="settle-mini-btns">
+          <button type="button" class="btn-sim-win" onclick="settleLastPending('won')">حسم: رابح</button>
+          <button type="button" class="btn-sim-lose" onclick="settleLastPending('lost')">حسم: خاسر</button>
+        </div>
+      </div>
       <div class="slip-list" id="slipHistory"></div>
     </section>
   </div>
 
   <script>
     (() => {
+      const CURRENCY = "SXF";
       const tg = window.Telegram?.WebApp;
       if (tg) tg.expand();
 
-      const FIXTURES = [
+      const FALLBACK_FIXTURES = [
         { id: 1, league: "دوري الأبطال", teams: "ريال مدريد × برشلونة", odds: { "1": 2.15, "X": 3.40, "2": 3.10 } },
         { id: 2, league: "الدوري الإنجليزي", teams: "مانشستر سيتي × أرسنال", odds: { "1": 1.95, "X": 3.55, "2": 3.70 } },
         { id: 3, league: "الدوري الإيطالي", teams: "إنتر ميلان × ميلان", odds: { "1": 2.30, "X": 3.25, "2": 3.05 } }
       ];
 
-      let balance = Number(localStorage.getItem("betwin_pro_balance") || 1000);
-      let soundOn = localStorage.getItem("betwin_sound") !== "off";
+      let fixtures = [...FALLBACK_FIXTURES];
+      let balance = Number(localStorage.getItem("betwin_sxf_balance") || 1000);
+      let betsList = JSON.parse(localStorage.getItem("betwin_sxf_bets") || "[]");
+      let crashHistory = JSON.parse(localStorage.getItem("betwin_sxf_crash_hist") || "[1.85, 3.40, 1.12, 2.65, 4.90]");
+      let soundOn = localStorage.getItem("betwin_sxf_sound") !== "off";
       let audioCtx = null;
 
       let inFlight = false;
@@ -527,23 +720,29 @@
       let activeStake = 0;
       let tickInterval = null;
 
-      const crashPanel = document.getElementById("crash-panel");
-      const openCrashLabel = document.getElementById("openCrashLabel");
       const audioToggleBtn = document.getElementById("audioToggleBtn");
       const audioLabel = document.getElementById("audioLabel");
       const balHeaderEl = document.getElementById("balHeader");
       const balMatchesEl = document.getElementById("balMatches");
+      const crashHistoryStripEl = document.getElementById("crashHistoryStrip");
       const multDisplayEl = document.getElementById("multDisplay");
       const flightCaptionEl = document.getElementById("flightCaption");
       const craftMarkerEl = document.getElementById("craftMarker");
       const crashStakeEl = document.getElementById("crashStake");
+      const autoCashoutEl = document.getElementById("autoCashoutInput");
       const takeoffBtn = document.getElementById("takeoffBtn");
       const cashoutBtn = document.getElementById("cashoutBtn");
       const crashFeedbackEl = document.getElementById("crashFeedback");
+      const penaltyStakeEl = document.getElementById("penaltyStake");
+      const penaltyFeedbackEl = document.getElementById("penaltyFeedback");
       const fixturesListEl = document.getElementById("fixturesList");
       const matchStakeEl = document.getElementById("matchStake");
       const matchFeedbackEl = document.getElementById("matchFeedback");
       const slipHistoryEl = document.getElementById("slipHistory");
+
+      function fmt(val) {
+        return `${Number(val).toFixed(2)} ${CURRENCY}`;
+      }
 
       function getAudioCtx() {
         if (!soundOn) return null;
@@ -602,9 +801,9 @@
       }
 
       function renderAudioState() {
-        audioLabel.textContent = soundOn ? "الصوت: مفعل" : "الصوت: مكتوم";
+        audioLabel.textContent = soundOn ? "صوت: مفعل" : "صوت: مكتوم";
         audioToggleBtn.classList.toggle("is-muted", !soundOn);
-        localStorage.setItem("betwin_sound", soundOn ? "on" : "off");
+        localStorage.setItem("betwin_sxf_sound", soundOn ? "on" : "off");
       }
 
       window.toggleAudio = function () {
@@ -613,11 +812,13 @@
         if (soundOn) soundPlaceBet();
       };
 
-      function refreshBalances() {
+      function persistState() {
         balance = Math.max(0, Number(balance.toFixed(2)));
         balHeaderEl.textContent = balance.toFixed(2);
         balMatchesEl.textContent = balance.toFixed(2);
-        localStorage.setItem("betwin_pro_balance", String(balance));
+        localStorage.setItem("betwin_sxf_balance", String(balance));
+        localStorage.setItem("betwin_sxf_bets", JSON.stringify(betsList.slice(-20)));
+        localStorage.setItem("betwin_sxf_crash_hist", JSON.stringify(crashHistory.slice(-10)));
       }
 
       function pushBotPayload(payload) {
@@ -626,27 +827,76 @@
         }
       }
 
-      window.toggleCrashPanel = function (forceOpen) {
-        const shouldOpen = typeof forceOpen === "boolean"
-          ? forceOpen
-          : !crashPanel.classList.contains("is-open");
-        crashPanel.classList.toggle("is-open", shouldOpen);
-        openCrashLabel.textContent = shouldOpen ? "إغلاق لعبة الطائرة" : "لعبة الطائرة";
+      window.togglePanel = function (panelId, labelId, defaultText, forceOpen) {
+        const panel = document.getElementById(panelId);
+        const label = document.getElementById(labelId);
+        if (!panel || !label) return;
+        const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !panel.classList.contains("is-open");
+        panel.classList.toggle("is-open", shouldOpen);
+        label.textContent = shouldOpen ? `إغلاق ${defaultText}` : defaultText;
         if (shouldOpen) getAudioCtx();
       };
 
-      function appendSlip(text) {
-        const row = document.createElement("div");
-        row.className = "slip-row";
-        row.textContent = text;
-        slipHistoryEl.prepend(row);
-        while (slipHistoryEl.children.length > 4) {
-          slipHistoryEl.removeChild(slipHistoryEl.lastChild);
-        }
+      function renderCrashHistory() {
+        crashHistoryStripEl.innerHTML = crashHistory.slice(-8).reverse().map(val => {
+          const num = Number(val).toFixed(2);
+          const cls = val >= 2.0 ? "high" : val < 1.3 ? "low" : "";
+          return `<span class="history-tag ${cls}">${num}x</span>`;
+        }).join("");
       }
 
+      function renderBetsSlip() {
+        if (!betsList.length) {
+          slipHistoryEl.innerHTML = `<div class="slip-row"><span style="color: var(--ink-muted);">لا توجد تذاكر رهان بعد.</span></div>`;
+          return;
+        }
+        const statusLabels = {
+          pending: ["قيد الانتظار", "tag-pending"],
+          won: ["رابح", "tag-won"],
+          lost: ["خاسر", "tag-lost"]
+        };
+        slipHistoryEl.innerHTML = betsList.slice().reverse().slice(0, 6).map(b => {
+          const [txt, cls] = statusLabels[b.status] || ["قيد الانتظار", "tag-pending"];
+          return `
+            <div class="slip-row">
+              <div>
+                <strong>${b.match}</strong> — اختيار <strong>${b.pick}</strong> (${Number(b.odd).toFixed(2)}x)<br/>
+                <span style="color: var(--ink-muted);">الرهان: ${fmt(b.stake)} | المحتمل: ${fmt(b.potentialWin)}</span>
+              </div>
+              <span class="tag-status ${cls}">${txt}</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      window.settleLastPending = function (outcome) {
+        const idx = [...betsList].reverse().findIndex(b => b.status === "pending");
+        if (idx === -1) {
+          matchFeedbackEl.style.color = "#94a3b8";
+          matchFeedbackEl.textContent = "لا توجد تذاكر قيد الانتظار لحسمها.";
+          return;
+        }
+        const realIdx = betsList.length - 1 - idx;
+        const target = betsList[realIdx];
+        target.status = outcome;
+
+        if (outcome === "won") {
+          const payout = Number((target.stake * target.odd).toFixed(2));
+          balance += payout;
+          soundCashout();
+          matchFeedbackEl.style.color = "#34d399";
+          matchFeedbackEl.textContent = `تذكرة رابحة في (${target.match}) — تمت إضافة ${fmt(payout)} إلى رصيدك.`;
+        } else {
+          soundCrash();
+          matchFeedbackEl.style.color = "#f87171";
+          matchFeedbackEl.textContent = `تذكرة خاسرة في (${target.match}) — لم يُضف ربح.`;
+        }
+        persistState();
+        renderBetsSlip();
+      };
+
       window.placeFixtureBet = function (fixtureId, pick, odd) {
-        const fixture = FIXTURES.find(f => f.id === fixtureId);
+        const fixture = fixtures.find(f => f.id === fixtureId);
         if (!fixture) return;
 
         const stake = Number(matchStakeEl.value);
@@ -657,13 +907,21 @@
         }
 
         balance -= stake;
-        refreshBalances();
+        const potentialWin = Number((stake * odd).toFixed(2));
+        betsList.push({
+          match: fixture.teams,
+          pick,
+          odd,
+          stake,
+          potentialWin,
+          status: "pending"
+        });
+        persistState();
+        renderBetsSlip();
         soundPlaceBet();
 
-        const potentialWin = Number((stake * odd).toFixed(2));
         matchFeedbackEl.style.color = "#34d399";
-        matchFeedbackEl.textContent = `تم تسجيل رهان ${stake.toFixed(2)} على [${pick}] في ${fixture.teams} (أودز ${odd}) — الربح المحتمل: ${potentialWin.toFixed(2)}`;
-        appendSlip(`${fixture.teams} | اختيار ${pick} (${odd.toFixed(2)}x) | رهان ${stake.toFixed(2)}`);
+        matchFeedbackEl.textContent = `تم تسجيل رهان ${fmt(stake)} على [${pick}] في ${fixture.teams} — الربح المحتمل: ${fmt(potentialWin)}`;
 
         pushBotPayload({
           type: "match_bet",
@@ -677,29 +935,43 @@
       };
 
       function renderFixtures() {
-        fixturesListEl.innerHTML = FIXTURES.map(f => `
+        fixturesListEl.innerHTML = fixtures.map(f => `
           <div class="fixture-card">
             <div class="fixture-top">
-              <span>${f.league}</span>
+              <span>${f.league || "مباراة"}</span>
               <span>1 × 2</span>
             </div>
             <div class="fixture-teams">${f.teams}</div>
             <div class="odds-3col">
-              <button type="button" class="odd-tile" onclick="placeFixtureBet(${f.id}, '1', ${f.odds["1"]})">
+              <button type="button" class="odd-tile" onclick="placeFixtureBet(${f.id}, '1', ${Number(f.odds["1"])})">
                 <span class="odd-code">الأول (1)</span>
-                <span class="odd-num">${f.odds["1"].toFixed(2)}</span>
+                <span class="odd-num">${Number(f.odds["1"]).toFixed(2)}</span>
               </button>
-              <button type="button" class="odd-tile" onclick="placeFixtureBet(${f.id}, 'X', ${f.odds["X"]})">
+              <button type="button" class="odd-tile" onclick="placeFixtureBet(${f.id}, 'X', ${Number(f.odds["X"])})">
                 <span class="odd-code">تعادل (X)</span>
-                <span class="odd-num">${f.odds["X"].toFixed(2)}</span>
+                <span class="odd-num">${Number(f.odds["X"]).toFixed(2)}</span>
               </button>
-              <button type="button" class="odd-tile" onclick="placeFixtureBet(${f.id}, '2', ${f.odds["2"]})">
+              <button type="button" class="odd-tile" onclick="placeFixtureBet(${f.id}, '2', ${Number(f.odds["2"])})">
                 <span class="odd-code">الثاني (2)</span>
-                <span class="odd-num">${f.odds["2"].toFixed(2)}</span>
+                <span class="odd-num">${Number(f.odds["2"]).toFixed(2)}</span>
               </button>
             </div>
           </div>
         `).join("");
+      }
+
+      async function loadMatchesJsonIfAvailable() {
+        try {
+          const res = await fetch("./matches.json", { cache: "no-store" });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            fixtures = data;
+            renderFixtures();
+          }
+        } catch (_) {
+          // الإبقاء على القائمة الافتراضية عند الفتح المحلي أو غياب الملف
+        }
       }
 
       function rollCrashPoint() {
@@ -719,8 +991,10 @@
           return;
         }
 
+        const autoTarget = Number(autoCashoutEl.value);
+
         balance -= activeStake;
-        refreshBalances();
+        persistState();
         soundTakeoff();
 
         inFlight = true;
@@ -730,6 +1004,7 @@
         takeoffBtn.disabled = true;
         cashoutBtn.disabled = false;
         crashStakeEl.disabled = true;
+        autoCashoutEl.disabled = true;
 
         multDisplayEl.className = "mult-display";
         multDisplayEl.textContent = "1.00x";
@@ -746,24 +1021,34 @@
           const shift = Math.min((mult - 1) * 34, 130);
           craftMarkerEl.style.transform = `translate(${shift}px, -${shift * 0.62}px) rotate(-18deg)`;
 
+          if (autoTarget >= 1.05 && mult >= autoTarget && mult < crashAt) {
+            window.cashOutRound();
+            return;
+          }
+
           if (mult >= crashAt) {
             clearInterval(tickInterval);
             inFlight = false;
             cashoutBtn.disabled = true;
             takeoffBtn.disabled = false;
             crashStakeEl.disabled = false;
+            autoCashoutEl.disabled = false;
 
             soundCrash();
+            crashHistory.push(crashAt);
+            persistState();
+            renderCrashHistory();
+
             multDisplayEl.textContent = crashAt.toFixed(2) + "x";
             multDisplayEl.classList.add("state-crash");
             flightCaptionEl.textContent = `تحطمت الطائرة عند ${crashAt.toFixed(2)}x`;
             crashFeedbackEl.style.color = "#f87171";
-            crashFeedbackEl.textContent = `خسرت ${activeStake.toFixed(2)} — رصيدك: ${balance.toFixed(2)}`;
+            crashFeedbackEl.textContent = `خسرت ${fmt(activeStake)} — رصيدك: ${fmt(balance)}`;
 
             pushBotPayload({
               type: "crash_loss",
               stake: activeStake,
-              crashAt: crashAt,
+              crashAt,
               balance
             });
           }
@@ -778,16 +1063,19 @@
         soundCashout();
         const win = Number((activeStake * mult).toFixed(2));
         balance += win;
-        refreshBalances();
+        crashHistory.push(mult);
+        persistState();
+        renderCrashHistory();
 
         cashoutBtn.disabled = true;
         takeoffBtn.disabled = false;
         crashStakeEl.disabled = false;
+        autoCashoutEl.disabled = false;
 
         multDisplayEl.classList.add("state-cash");
         flightCaptionEl.textContent = `تم السحب على ${mult.toFixed(2)}x`;
         crashFeedbackEl.style.color = "#34d399";
-        crashFeedbackEl.textContent = `ربحت ${win.toFixed(2)} — رصيدك: ${balance.toFixed(2)}`;
+        crashFeedbackEl.textContent = `ربحت ${fmt(win)} — رصيدك: ${fmt(balance)}`;
 
         pushBotPayload({
           type: "crash_win",
@@ -798,9 +1086,53 @@
         });
       };
 
+      window.shootPenalty = function (chosenZone) {
+        const stake = Number(penaltyStakeEl.value);
+        if (!stake || stake <= 0 || stake > balance) {
+          penaltyFeedbackEl.style.color = "#f87171";
+          penaltyFeedbackEl.textContent = "مبلغ الركلة غير صالح أو يتجاوز رصيدك.";
+          return;
+        }
+
+        const zones = ["left", "center", "right"];
+        const keeperZone = zones[Math.floor(Math.random() * zones.length)];
+        const scored = chosenZone !== keeperZone;
+
+        balance -= stake;
+        if (scored) {
+          const payout = Number((stake * 1.90).toFixed(2));
+          balance += payout;
+          persistState();
+          soundCashout();
+          penaltyFeedbackEl.style.color = "#34d399";
+          penaltyFeedbackEl.textContent = `هدف! تجاوزت الحارس وربحت ${fmt(payout)} — الرصيد: ${fmt(balance)}`;
+          pushBotPayload({
+            type: "crash_win",
+            stake,
+            multiplier: 1.90,
+            winAmount: payout,
+            balance
+          });
+        } else {
+          persistState();
+          soundCrash();
+          penaltyFeedbackEl.style.color = "#f87171";
+          penaltyFeedbackEl.textContent = `تصدى الحارس للكرة! خسرت ${fmt(stake)} — الرصيد: ${fmt(balance)}`;
+          pushBotPayload({
+            type: "crash_loss",
+            stake,
+            crashAt: 1.00,
+            balance
+          });
+        }
+      };
+
       renderAudioState();
+      renderCrashHistory();
       renderFixtures();
-      refreshBalances();
+      renderBetsSlip();
+      persistState();
+      loadMatchesJsonIfAvailable();
     })();
   </script>
 </body>
