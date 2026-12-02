@@ -22,6 +22,7 @@
       --amber: #f59e0b;
       --crimson: #ef4444;
       --crimson-hi: #f87171;
+      --violet: #a78bfa;
     }
 
     * {
@@ -65,19 +66,20 @@
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #f59e0b 0%, #2563eb 52%, #10b981 100%);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       color: #ffffff;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
       flex-shrink: 0;
     }
 
@@ -117,9 +119,9 @@
       line-height: 1.6;
     }
 
-    .toolbar-3col {
+    .toolbar-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr auto;
+      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
     }
 
@@ -153,8 +155,39 @@
       gap: 6px;
     }
 
+    .btn-dice-open {
+      padding: 11px 10px;
+      border: 1px solid rgba(167, 139, 250, 0.38);
+      border-radius: 11px;
+      background: rgba(139, 92, 246, 0.15);
+      color: var(--violet);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-mines-open {
+      padding: 11px 10px;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 11px;
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
     .btn-audio {
-      padding: 11px 11px;
+      grid-column: 1 / -1;
+      padding: 10px 11px;
       border-radius: 11px;
       border: 1px solid var(--line);
       background: var(--bg-input);
@@ -164,6 +197,7 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
     }
 
@@ -172,7 +206,6 @@
       border-color: rgba(248, 113, 113, 0.35);
     }
 
-    /* الأقسام القابلة للفتح والإغلاق */
     .collapsible-panel {
       display: none;
       border-color: var(--line-strong);
@@ -217,7 +250,6 @@
       cursor: pointer;
     }
 
-    /* شريط الجولات الأخيرة في لعبة الكراش */
     .history-strip {
       display: flex;
       gap: 6px;
@@ -249,7 +281,7 @@
     }
 
     .flight-deck {
-      height: 180px;
+      height: 185px;
       border-radius: 13px;
       border: 1px solid rgba(56, 189, 248, 0.2);
       background:
@@ -274,6 +306,7 @@
       z-index: 2;
     }
 
+    .mult-display.state-countdown { color: var(--sky); font-size: 30px; }
     .mult-display.state-crash { color: var(--crimson-hi); }
     .mult-display.state-cash { color: var(--amber); }
 
@@ -282,6 +315,8 @@
       font-size: 13px;
       color: #cbd5e1;
       z-index: 2;
+      text-align: center;
+      padding: 0 10px;
     }
 
     .craft-marker {
@@ -360,7 +395,6 @@
       cursor: pointer;
     }
 
-    /* لعبة ركلات الترجيح */
     .goal-box {
       background: linear-gradient(180deg, rgba(16, 185, 129, 0.14), rgba(6, 10, 20, 0.94));
       border: 1px solid rgba(52, 211, 153, 0.28);
@@ -394,6 +428,106 @@
       border-color: var(--sky);
     }
 
+    .dice-box {
+      background: linear-gradient(180deg, rgba(139, 92, 246, 0.15), rgba(6, 10, 20, 0.95));
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      border-radius: 13px;
+      padding: 14px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .dice-score {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--violet);
+      font-variant-numeric: tabular-nums;
+      margin: 4px 0;
+    }
+
+    .dice-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-dice-under {
+      padding: 11px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(2, 132, 199, 0.22);
+      color: #e0f2fe;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-dice-over {
+      padding: 11px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      background: rgba(16, 185, 129, 0.2);
+      color: #d1fae5;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* لعبة ألغام المناجم (Mines 3x3) */
+    .mines-box {
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.12), rgba(6, 10, 20, 0.95));
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: 13px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .mines-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #fde68a;
+      margin-bottom: 10px;
+    }
+
+    .mines-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .mine-tile {
+      height: 58px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: var(--bg-input);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mine-tile:hover:not(:disabled) {
+      border-color: #fbbf24;
+      background: rgba(245, 158, 11, 0.16);
+    }
+
+    .mine-tile.safe {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: var(--emerald-hi);
+      color: var(--emerald-hi);
+    }
+
+    .mine-tile.boom {
+      background: rgba(239, 68, 68, 0.26);
+      border-color: var(--crimson-hi);
+      color: var(--crimson-hi);
+    }
+
     button:disabled {
       opacity: 0.42;
       cursor: not-allowed;
@@ -407,7 +541,6 @@
       min-height: 18px;
     }
 
-    /* قسم رهان المباريات */
     .fixture-card {
       background: var(--bg-surface);
       border: 1px solid var(--line);
@@ -559,14 +692,14 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- الهيدر الرئيسي -->
+    <!-- الهيدر الرئيسي مع اللوغو -->
     <header class="panel">
       <div class="top-header">
         <div class="brand-group">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <circle cx="12" cy="12" r="9"></circle>
-              <path d="M12 7l4.5 3.3-1.7 5.2H9.2l-1.7-5.2L12 7z"></path>
+              <path d="M13 7l-4 6h5l-1 4 4-6h-5l1-4z"></path>
             </svg>
           </span>
           <h1 class="brand-name">Bet&amp;Win</h1>
@@ -576,10 +709,10 @@
       </div>
 
       <p class="subtitle">
-        العملة: <strong>Saxo Frenc (SXF)</strong> — راهن على المباريات أو افتح لعبة الطائرة وركلات الترجيح عند الحاجة.
+        العملة: <strong>Saxo Frenc (SXF)</strong> — الطائرة تحلق تلقائياً مع فاصل 4 ثوانٍ بين الجولات، ويمكنك فتح الألعاب الأربع أو رهان المباريات.
       </p>
 
-      <div class="toolbar-3col">
+      <div class="toolbar-grid">
         <button type="button" class="btn-launch" id="openCrashBtn" onclick="togglePanel('crash-panel', 'openCrashLabel', 'لعبة الطائرة')">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <path d="M22 2L11 13"></path>
@@ -596,6 +729,26 @@
           <span id="openPenaltyLabel">ركلات الترجيح</span>
         </button>
 
+        <button type="button" class="btn-dice-open" id="openDiceBtn" onclick="togglePanel('dice-panel', 'openDiceLabel', 'النرد السريع')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+            <circle cx="8.5" cy="8.5" r="1.2"></circle>
+            <circle cx="15.5" cy="15.5" r="1.2"></circle>
+          </svg>
+          <span id="openDiceLabel">النرد السريع</span>
+        </button>
+
+        <button type="button" class="btn-mines-open" id="openMinesBtn" onclick="togglePanel('mines-panel', 'openMinesLabel', 'لعبة الألغام')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="6"></circle>
+            <line x1="12" y1="2" x2="12" y2="6"></line>
+            <line x1="12" y1="18" x2="12" y2="22"></line>
+            <line x1="2" y1="12" x2="6" y2="12"></line>
+            <line x1="18" y1="12" x2="22" y2="12"></line>
+          </svg>
+          <span id="openMinesLabel">لعبة الألغام</span>
+        </button>
+
         <button type="button" class="btn-audio" id="audioToggleBtn" onclick="toggleAudio()">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -606,7 +759,7 @@
       </div>
     </header>
 
-    <!-- قسم لعبة الطائرة (مخفي افتراضياً) -->
+    <!-- قسم لعبة الطائرة -->
     <section id="crash-panel" class="panel collapsible-panel" aria-label="لعبة الطائرة">
       <div class="panel-head">
         <h2 class="panel-title">كراش الطائرة</h2>
@@ -623,7 +776,7 @@
           </svg>
         </div>
         <div class="mult-display" id="multDisplay">1.00x</div>
-        <div class="flight-caption" id="flightCaption">أدخل المبلغ ثم اضغط إقلاع</div>
+        <div class="flight-caption" id="flightCaption">جاري التحميل...</div>
       </div>
 
       <div class="grid-2inputs">
@@ -638,14 +791,14 @@
       </div>
 
       <div class="crash-btn-pair">
-        <button type="button" class="btn-takeoff" id="takeoffBtn" onclick="startCrashRound()">إقلاع</button>
+        <button type="button" class="btn-takeoff" id="takeoffBtn" onclick="placeCrashBet()">دخول رهان</button>
         <button type="button" class="btn-cashout" id="cashoutBtn" onclick="cashOutRound()" disabled>سحب</button>
       </div>
 
       <div class="feedback-line" id="crashFeedback"></div>
     </section>
 
-    <!-- لعبة إضافية: ركلات الترجيح (مخفية افتراضياً) -->
+    <!-- لعبة ركلات الترجيح -->
     <section id="penalty-panel" class="panel collapsible-panel" aria-label="ركلات الترجيح">
       <div class="panel-head">
         <h2 class="panel-title">ركلات الترجيح (مضاعف 1.90x)</h2>
@@ -667,6 +820,59 @@
       </div>
 
       <div class="feedback-line" id="penaltyFeedback"></div>
+    </section>
+
+    <!-- لعبة النرد السريع (Dice) -->
+    <section id="dice-panel" class="panel collapsible-panel" aria-label="النرد السريع">
+      <div class="panel-head">
+        <h2 class="panel-title">النرد السريع (مضاعف 1.92x)</h2>
+        <button type="button" class="btn-hide" onclick="togglePanel('dice-panel', 'openDiceLabel', 'النرد السريع', false)">إخفاء</button>
+      </div>
+
+      <div class="dice-box">
+        <div style="font-size: 12.5px; color: #cbd5e1;">الرقم العشوائي (من 1 إلى 100)</div>
+        <div class="dice-score" id="diceNumber">--</div>
+        <div style="font-size: 12px; color: var(--ink-muted);">أقل من 50 (1–49) أو أكبر من 50 (51–100)</div>
+        <div class="dice-actions">
+          <button type="button" class="btn-dice-under" onclick="rollDice('under')">أقل من 50 (1.92x)</button>
+          <button type="button" class="btn-dice-over" onclick="rollDice('over')">أكبر من 50 (1.92x)</button>
+        </div>
+      </div>
+
+      <div class="field-wrap" style="margin-bottom: 8px;">
+        <label for="diceStake">مبلغ الرهان (SXF)</label>
+        <input type="number" id="diceStake" class="input-field" value="25" min="1" step="1" />
+      </div>
+
+      <div class="feedback-line" id="diceFeedback"></div>
+    </section>
+
+    <!-- لعبة الألغام (Mines 3x3) -->
+    <section id="mines-panel" class="panel collapsible-panel" aria-label="لعبة الألغام">
+      <div class="panel-head">
+        <h2 class="panel-title">لعبة الألغام (2 ألغام)</h2>
+        <button type="button" class="btn-hide" onclick="togglePanel('mines-panel', 'openMinesLabel', 'لعبة الألغام', false)">إخفاء</button>
+      </div>
+
+      <div class="mines-box">
+        <div class="mines-meta">
+          <span>المضاعف الحالي: <strong id="minesMultText">1.00x</strong></span>
+          <span>الربح المحتمل: <strong id="minesPayoutText">0.00 SXF</strong></span>
+        </div>
+        <div class="mines-grid" id="minesGrid"></div>
+      </div>
+
+      <div class="field-wrap" style="margin-bottom: 10px;">
+        <label for="minesStake">مبلغ الجولة (SXF)</label>
+        <input type="number" id="minesStake" class="input-field" value="40" min="1" step="1" />
+      </div>
+
+      <div class="crash-btn-pair">
+        <button type="button" class="btn-takeoff" id="minesStartBtn" onclick="startMinesGame()">بدء جولة جديدة</button>
+        <button type="button" class="btn-cashout" id="minesCashoutBtn" onclick="cashoutMinesGame()" disabled>سحب الأرباح</button>
+      </div>
+
+      <div class="feedback-line" id="minesFeedback"></div>
     </section>
 
     <!-- قسم رهان المباريات -->
@@ -698,6 +904,11 @@
   <script>
     (() => {
       const CURRENCY = "SXF";
+      const INTER_ROUND_SECONDS = 4;
+      const MINES_COUNT = 2;
+      const MINES_TOTAL_CELLS = 9;
+      const MINES_MULTIPLIERS = [1.00, 1.25, 1.60, 2.10, 2.85, 4.00, 6.00];
+
       const tg = window.Telegram?.WebApp;
       if (tg) tg.expand();
 
@@ -714,11 +925,21 @@
       let soundOn = localStorage.getItem("betwin_sxf_sound") !== "off";
       let audioCtx = null;
 
-      let inFlight = false;
+      // حالة الكراش المستمر مع عدّاد 4 ثوانٍ بين الجولات
+      let crashPhase = "countdown";
+      let countdownLeft = INTER_ROUND_SECONDS;
       let mult = 1.00;
       let crashAt = 1.00;
-      let activeStake = 0;
-      let tickInterval = null;
+      let hasActiveCrashBet = false;
+      let activeCrashStake = 0;
+      let activeAutoCashout = 0;
+      let loopTimer = null;
+
+      // حالة لعبة الألغام
+      let minesActive = false;
+      let minePositions = new Set();
+      let revealedSafeCells = new Set();
+      let currentMinesStake = 0;
 
       const audioToggleBtn = document.getElementById("audioToggleBtn");
       const audioLabel = document.getElementById("audioLabel");
@@ -735,6 +956,16 @@
       const crashFeedbackEl = document.getElementById("crashFeedback");
       const penaltyStakeEl = document.getElementById("penaltyStake");
       const penaltyFeedbackEl = document.getElementById("penaltyFeedback");
+      const diceNumberEl = document.getElementById("diceNumber");
+      const diceStakeEl = document.getElementById("diceStake");
+      const diceFeedbackEl = document.getElementById("diceFeedback");
+      const minesGridEl = document.getElementById("minesGrid");
+      const minesMultTextEl = document.getElementById("minesMultText");
+      const minesPayoutTextEl = document.getElementById("minesPayoutText");
+      const minesStakeEl = document.getElementById("minesStake");
+      const minesStartBtn = document.getElementById("minesStartBtn");
+      const minesCashoutBtn = document.getElementById("minesCashoutBtn");
+      const minesFeedbackEl = document.getElementById("minesFeedback");
       const fixturesListEl = document.getElementById("fixturesList");
       const matchStakeEl = document.getElementById("matchStake");
       const matchFeedbackEl = document.getElementById("matchFeedback");
@@ -773,12 +1004,13 @@
       }
 
       function soundTakeoff() {
-        tone(310, 0.12, "triangle", 0.09, 0);
-        tone(465, 0.14, "triangle", 0.09, 0.09);
-        tone(620, 0.18, "sine", 0.08, 0.18);
+        tone(310, 0.12, "triangle", 0.08, 0);
+        tone(465, 0.14, "triangle", 0.08, 0.09);
+        tone(620, 0.18, "sine", 0.07, 0.18);
       }
 
       function soundPulse(currentMult) {
+        if (!hasActiveCrashBet) return;
         const hz = Math.min(400 + (currentMult - 1) * 140, 1080);
         tone(hz, 0.045, "sine", 0.035, 0);
       }
@@ -790,9 +1022,9 @@
       }
 
       function soundCrash() {
-        tone(185, 0.18, "sawtooth", 0.12, 0);
-        tone(110, 0.28, "sawtooth", 0.13, 0.12);
-        tone(65, 0.35, "square", 0.09, 0.24);
+        tone(185, 0.18, "sawtooth", 0.11, 0);
+        tone(110, 0.28, "sawtooth", 0.12, 0.12);
+        tone(65, 0.35, "square", 0.08, 0.24);
       }
 
       function soundPlaceBet() {
@@ -818,7 +1050,7 @@
         balMatchesEl.textContent = balance.toFixed(2);
         localStorage.setItem("betwin_sxf_balance", String(balance));
         localStorage.setItem("betwin_sxf_bets", JSON.stringify(betsList.slice(-20)));
-        localStorage.setItem("betwin_sxf_crash_hist", JSON.stringify(crashHistory.slice(-10)));
+        localStorage.setItem("betwin_sxf_crash_hist", JSON.stringify(crashHistory.slice(-12)));
       }
 
       function pushBotPayload(payload) {
@@ -969,50 +1201,124 @@
             fixtures = data;
             renderFixtures();
           }
-        } catch (_) {
-          // الإبقاء على القائمة الافتراضية عند الفتح المحلي أو غياب الملف
-        }
+        } catch (_) {}
       }
 
       function rollCrashPoint() {
         const r = Math.random();
-        if (r < 0.10) return Number((1.00 + Math.random() * 0.20).toFixed(2));
+        if (r < 0.12) return Number((1.00 + Math.random() * 0.20).toFixed(2));
         if (r < 0.65) return Number((1.21 + Math.random() * 1.40).toFixed(2));
         if (r < 0.90) return Number((2.61 + Math.random() * 3.00).toFixed(2));
         return Number((5.61 + Math.random() * 6.50).toFixed(2));
       }
 
-      window.startCrashRound = function () {
-        if (inFlight) return;
-        activeStake = Number(crashStakeEl.value);
-        if (!activeStake || activeStake <= 0 || activeStake > balance) {
+      function syncCrashControls() {
+        takeoffBtn.disabled = hasActiveCrashBet;
+        cashoutBtn.disabled = !(crashPhase === "flying" && hasActiveCrashBet);
+        crashStakeEl.disabled = hasActiveCrashBet;
+        autoCashoutEl.disabled = hasActiveCrashBet;
+
+        if (hasActiveCrashBet) {
+          takeoffBtn.textContent = "رهان مفعّل";
+        } else if (crashPhase === "countdown") {
+          takeoffBtn.textContent = "رهان للجولة القادمة";
+        } else if (crashPhase === "flying") {
+          takeoffBtn.textContent = "دخول جولة حالية";
+        } else {
+          takeoffBtn.textContent = "دخول رهان";
+        }
+      }
+
+      window.placeCrashBet = function () {
+        if (hasActiveCrashBet) return;
+        const stake = Number(crashStakeEl.value);
+        if (!stake || stake <= 0 || stake > balance) {
           crashFeedbackEl.style.color = "#f87171";
           crashFeedbackEl.textContent = "مبلغ الرهان غير صالح أو يتجاوز رصيدك.";
           return;
         }
 
-        const autoTarget = Number(autoCashoutEl.value);
-
-        balance -= activeStake;
+        balance -= stake;
+        hasActiveCrashBet = true;
+        activeCrashStake = stake;
+        activeAutoCashout = Number(autoCashoutEl.value) || 0;
         persistState();
-        soundTakeoff();
+        soundPlaceBet();
+        syncCrashControls();
 
-        inFlight = true;
+        crashFeedbackEl.style.color = "#38bdf8";
+        crashFeedbackEl.textContent =
+          crashPhase === "countdown"
+            ? `تم حجز رهان ${fmt(stake)} — ستقلع الطائرة بعد انتهاء العد التنازلي.`
+            : `دخلت الجولة الحالية برهان ${fmt(stake)} — اضغط سحب في الوقت المناسب.`;
+      };
+
+      window.cashOutRound = function () {
+        if (!(crashPhase === "flying" && hasActiveCrashBet)) return;
+
+        const win = Number((activeCrashStake * mult).toFixed(2));
+        balance += win;
+        hasActiveCrashBet = false;
+        activeCrashStake = 0;
+        activeAutoCashout = 0;
+        persistState();
+        soundCashout();
+        syncCrashControls();
+
+        multDisplayEl.className = "mult-display state-cash";
+        flightCaptionEl.textContent = `تم السحب على ${mult.toFixed(2)}x`;
+        crashFeedbackEl.style.color = "#34d399";
+        crashFeedbackEl.textContent = `ربحت ${fmt(win)} — رصيدك: ${fmt(balance)}`;
+
+        pushBotPayload({
+          type: "crash_win",
+          stake: win / mult,
+          multiplier: mult,
+          winAmount: win,
+          balance
+        });
+      };
+
+      function beginCountdownPhase() {
+        crashPhase = "countdown";
+        countdownLeft = INTER_ROUND_SECONDS;
+        mult = 1.00;
+        craftMarkerEl.style.transform = "translate(0px, 0px) rotate(0deg)";
+        multDisplayEl.className = "mult-display state-countdown";
+        multDisplayEl.textContent = `${countdownLeft}s`;
+        flightCaptionEl.textContent = hasActiveCrashBet
+          ? "العد التنازلي قبل الإقلاع... رهانك جاهز"
+          : "فاصل زمني بين الجولات — يمكنك إدخال رهانك الآن";
+        syncCrashControls();
+
+        if (loopTimer) clearInterval(loopTimer);
+        loopTimer = setInterval(() => {
+          countdownLeft -= 1;
+          if (countdownLeft > 0) {
+            multDisplayEl.textContent = `${countdownLeft}s`;
+            return;
+          }
+          clearInterval(loopTimer);
+          beginFlightPhase();
+        }, 1000);
+      }
+
+      function beginFlightPhase() {
+        crashPhase = "flying";
         mult = 1.00;
         crashAt = rollCrashPoint();
-
-        takeoffBtn.disabled = true;
-        cashoutBtn.disabled = false;
-        crashStakeEl.disabled = true;
-        autoCashoutEl.disabled = true;
-
+        craftMarkerEl.style.transform = "translate(0px, 0px) rotate(0deg)";
         multDisplayEl.className = "mult-display";
         multDisplayEl.textContent = "1.00x";
-        craftMarkerEl.style.transform = "translate(0px, 0px) rotate(0deg)";
-        flightCaptionEl.textContent = "الطائرة في الجو... اضغط سحب قبل التحطم";
-        crashFeedbackEl.textContent = "";
+        flightCaptionEl.textContent = hasActiveCrashBet
+          ? "الطائرة في الجو... اضغط سحب قبل التحطم"
+          : "الطائرة تحلق تلقائياً بدون رهان مفعّل";
+        syncCrashControls();
 
-        tickInterval = setInterval(() => {
+        if (hasActiveCrashBet) soundTakeoff();
+
+        if (loopTimer) clearInterval(loopTimer);
+        loopTimer = setInterval(() => {
           const step = mult < 2 ? 0.03 : mult < 4 ? 0.06 : 0.11;
           mult = Number((mult + step).toFixed(2));
           multDisplayEl.textContent = mult.toFixed(2) + "x";
@@ -1021,70 +1327,45 @@
           const shift = Math.min((mult - 1) * 34, 130);
           craftMarkerEl.style.transform = `translate(${shift}px, -${shift * 0.62}px) rotate(-18deg)`;
 
-          if (autoTarget >= 1.05 && mult >= autoTarget && mult < crashAt) {
+          if (hasActiveCrashBet && activeAutoCashout >= 1.05 && mult >= activeAutoCashout && mult < crashAt) {
             window.cashOutRound();
             return;
           }
 
           if (mult >= crashAt) {
-            clearInterval(tickInterval);
-            inFlight = false;
-            cashoutBtn.disabled = true;
-            takeoffBtn.disabled = false;
-            crashStakeEl.disabled = false;
-            autoCashoutEl.disabled = false;
-
-            soundCrash();
+            clearInterval(loopTimer);
+            crashPhase = "crashed";
             crashHistory.push(crashAt);
             persistState();
             renderCrashHistory();
 
             multDisplayEl.textContent = crashAt.toFixed(2) + "x";
-            multDisplayEl.classList.add("state-crash");
+            multDisplayEl.className = "mult-display state-crash";
             flightCaptionEl.textContent = `تحطمت الطائرة عند ${crashAt.toFixed(2)}x`;
-            crashFeedbackEl.style.color = "#f87171";
-            crashFeedbackEl.textContent = `خسرت ${fmt(activeStake)} — رصيدك: ${fmt(balance)}`;
 
-            pushBotPayload({
-              type: "crash_loss",
-              stake: activeStake,
-              crashAt,
-              balance
-            });
+            if (hasActiveCrashBet) {
+              const lostStake = activeCrashStake;
+              hasActiveCrashBet = false;
+              activeCrashStake = 0;
+              activeAutoCashout = 0;
+              soundCrash();
+              crashFeedbackEl.style.color = "#f87171";
+              crashFeedbackEl.textContent = `تحطمت الطائرة وخسرت ${fmt(lostStake)} — رصيدك: ${fmt(balance)}`;
+              pushBotPayload({
+                type: "crash_loss",
+                stake: lostStake,
+                crashAt,
+                balance
+              });
+            }
+
+            syncCrashControls();
+            setTimeout(() => {
+              beginCountdownPhase();
+            }, 900);
           }
         }, 100);
-      };
-
-      window.cashOutRound = function () {
-        if (!inFlight) return;
-        clearInterval(tickInterval);
-        inFlight = false;
-
-        soundCashout();
-        const win = Number((activeStake * mult).toFixed(2));
-        balance += win;
-        crashHistory.push(mult);
-        persistState();
-        renderCrashHistory();
-
-        cashoutBtn.disabled = true;
-        takeoffBtn.disabled = false;
-        crashStakeEl.disabled = false;
-        autoCashoutEl.disabled = false;
-
-        multDisplayEl.classList.add("state-cash");
-        flightCaptionEl.textContent = `تم السحب على ${mult.toFixed(2)}x`;
-        crashFeedbackEl.style.color = "#34d399";
-        crashFeedbackEl.textContent = `ربحت ${fmt(win)} — رصيدك: ${fmt(balance)}`;
-
-        pushBotPayload({
-          type: "crash_win",
-          stake: activeStake,
-          multiplier: mult,
-          winAmount: win,
-          balance
-        });
-      };
+      }
 
       window.shootPenalty = function (chosenZone) {
         const stake = Number(penaltyStakeEl.value);
@@ -1127,12 +1408,186 @@
         }
       };
 
+      window.rollDice = function (mode) {
+        const stake = Number(diceStakeEl.value);
+        if (!stake || stake <= 0 || stake > balance) {
+          diceFeedbackEl.style.color = "#f87171";
+          diceFeedbackEl.textContent = "مبلغ الرهان غير صالح أو يتجاوز رصيدك.";
+          return;
+        }
+
+        const rolled = Math.floor(Math.random() * 100) + 1;
+        diceNumberEl.textContent = String(rolled);
+
+        const won =
+          (mode === "under" && rolled < 50) ||
+          (mode === "over" && rolled > 50);
+
+        balance -= stake;
+        if (won) {
+          const payout = Number((stake * 1.92).toFixed(2));
+          balance += payout;
+          persistState();
+          soundCashout();
+          diceFeedbackEl.style.color = "#34d399";
+          diceFeedbackEl.textContent = `الرقم ${rolled} — فزت بـ ${fmt(payout)}! الرصيد: ${fmt(balance)}`;
+          pushBotPayload({
+            type: "crash_win",
+            stake,
+            multiplier: 1.92,
+            winAmount: payout,
+            balance
+          });
+        } else {
+          persistState();
+          soundCrash();
+          diceFeedbackEl.style.color = "#f87171";
+          diceFeedbackEl.textContent = `الرقم ${rolled} — لم يحالفك الحظ، خسرت ${fmt(stake)}. الرصيد: ${fmt(balance)}`;
+          pushBotPayload({
+            type: "crash_loss",
+            stake,
+            crashAt: 1.00,
+            balance
+          });
+        }
+      };
+
+      function getMinesMultiplier(safeCount) {
+        return MINES_MULTIPLIERS[Math.min(safeCount, MINES_MULTIPLIERS.length - 1)];
+      }
+
+      function updateMinesHud() {
+        const m = minesActive ? getMinesMultiplier(revealedSafeCells.size) : 1.00;
+        const potential = minesActive ? Number((currentMinesStake * m).toFixed(2)) : 0;
+        minesMultTextEl.textContent = `${m.toFixed(2)}x`;
+        minesPayoutTextEl.textContent = fmt(potential);
+        minesCashoutBtn.disabled = !(minesActive && revealedSafeCells.size > 0);
+        minesStartBtn.disabled = minesActive;
+        minesStakeEl.disabled = minesActive;
+      }
+
+      function renderMinesBoard(revealAll = false) {
+        minesGridEl.innerHTML = "";
+        for (let i = 0; i < MINES_TOTAL_CELLS; i++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mine-tile";
+          const isMine = minePositions.has(i);
+          const isSafeRevealed = revealedSafeCells.has(i);
+
+          if (isSafeRevealed) {
+            btn.classList.add("safe");
+            btn.textContent = "💎";
+            btn.disabled = true;
+          } else if (revealAll && isMine) {
+            btn.classList.add("boom");
+            btn.textContent = "💣";
+            btn.disabled = true;
+          } else if (revealAll) {
+            btn.textContent = "·";
+            btn.disabled = true;
+          } else {
+            btn.textContent = "?";
+            btn.disabled = !minesActive;
+            btn.onclick = () => selectMineCell(i);
+          }
+          minesGridEl.appendChild(btn);
+        }
+      }
+
+      window.startMinesGame = function () {
+        if (minesActive) return;
+        const stake = Number(minesStakeEl.value);
+        if (!stake || stake <= 0 || stake > balance) {
+          minesFeedbackEl.style.color = "#f87171";
+          minesFeedbackEl.textContent = "مبلغ الجولة غير صالح أو يتجاوز رصيدك.";
+          return;
+        }
+
+        balance -= stake;
+        currentMinesStake = stake;
+        minesActive = true;
+        minePositions = new Set();
+        revealedSafeCells = new Set();
+
+        while (minePositions.size < MINES_COUNT) {
+          minePositions.add(Math.floor(Math.random() * MINES_TOTAL_CELLS));
+        }
+
+        persistState();
+        soundPlaceBet();
+        updateMinesHud();
+        renderMinesBoard(false);
+        minesFeedbackEl.style.color = "#fbbf24";
+        minesFeedbackEl.textContent = "اختر خانة آمنة أو اسحب أرباحك بعد فتح أي خانة.";
+      };
+
+      function selectMineCell(index) {
+        if (!minesActive || revealedSafeCells.has(index)) return;
+
+        if (minePositions.has(index)) {
+          minesActive = false;
+          soundCrash();
+          renderMinesBoard(true);
+          updateMinesHud();
+          minesFeedbackEl.style.color = "#f87171";
+          minesFeedbackEl.textContent = `لغم! خسرت ${fmt(currentMinesStake)} — رصيدك: ${fmt(balance)}`;
+          pushBotPayload({
+            type: "crash_loss",
+            stake: currentMinesStake,
+            crashAt: 1.00,
+            balance
+          });
+          currentMinesStake = 0;
+          return;
+        }
+
+        revealedSafeCells.add(index);
+        soundPulse(1 + revealedSafeCells.size * 0.4);
+        updateMinesHud();
+        renderMinesBoard(false);
+
+        if (revealedSafeCells.size === MINES_TOTAL_CELLS - MINES_COUNT) {
+          window.cashoutMinesGame();
+        } else {
+          minesFeedbackEl.style.color = "#34d399";
+          minesFeedbackEl.textContent = `خانة آمنة! يمكنك السحب الآن أو المتابعة.`;
+        }
+      }
+
+      window.cashoutMinesGame = function () {
+        if (!minesActive || revealedSafeCells.size === 0) return;
+        const m = getMinesMultiplier(revealedSafeCells.size);
+        const payout = Number((currentMinesStake * m).toFixed(2));
+        balance += payout;
+        minesActive = false;
+
+        persistState();
+        soundCashout();
+        renderMinesBoard(true);
+        updateMinesHud();
+
+        minesFeedbackEl.style.color = "#34d399";
+        minesFeedbackEl.textContent = `سحبت ${fmt(payout)} بمضاعف ${m.toFixed(2)}x — رصيدك: ${fmt(balance)}`;
+        pushBotPayload({
+          type: "crash_win",
+          stake: currentMinesStake,
+          multiplier: m,
+          winAmount: payout,
+          balance
+        });
+        currentMinesStake = 0;
+      };
+
       renderAudioState();
       renderCrashHistory();
       renderFixtures();
       renderBetsSlip();
+      renderMinesBoard(false);
+      updateMinesHud();
       persistState();
       loadMatchesJsonIfAvailable();
+      beginCountdownPhase();
     })();
   </script>
 </body>
