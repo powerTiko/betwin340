@@ -71,15 +71,15 @@
     }
 
     .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, #f59e0b 0%, #2563eb 52%, #10b981 100%);
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb 0%, #06b6d4 55%, #10b981 100%);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       color: #ffffff;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+      box-shadow: 0 6px 18px rgba(6, 182, 212, 0.28);
       flex-shrink: 0;
     }
 
@@ -170,24 +170,8 @@
       gap: 6px;
     }
 
-    .btn-mines-open {
-      padding: 11px 10px;
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      border-radius: 11px;
-      background: rgba(245, 158, 11, 0.14);
-      color: #fbbf24;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
     .btn-audio {
-      grid-column: 1 / -1;
-      padding: 10px 11px;
+      padding: 11px 11px;
       border-radius: 11px;
       border: 1px solid var(--line);
       background: var(--bg-input);
@@ -206,6 +190,7 @@
       border-color: rgba(248, 113, 113, 0.35);
     }
 
+    /* الأقسام القابلة للفتح والإغلاق */
     .collapsible-panel {
       display: none;
       border-color: var(--line-strong);
@@ -250,6 +235,7 @@
       cursor: pointer;
     }
 
+    /* شريط الجولات الأخيرة في لعبة الكراش */
     .history-strip {
       display: flex;
       gap: 6px;
@@ -395,6 +381,7 @@
       cursor: pointer;
     }
 
+    /* لعبة ركلات الترجيح */
     .goal-box {
       background: linear-gradient(180deg, rgba(16, 185, 129, 0.14), rgba(6, 10, 20, 0.94));
       border: 1px solid rgba(52, 211, 153, 0.28);
@@ -428,6 +415,7 @@
       border-color: var(--sky);
     }
 
+    /* لعبة النرد السريع (Dice) */
     .dice-box {
       background: linear-gradient(180deg, rgba(139, 92, 246, 0.15), rgba(6, 10, 20, 0.95));
       border: 1px solid rgba(167, 139, 250, 0.3);
@@ -474,60 +462,6 @@
       cursor: pointer;
     }
 
-    /* لعبة ألغام المناجم (Mines 3x3) */
-    .mines-box {
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.12), rgba(6, 10, 20, 0.95));
-      border: 1px solid rgba(251, 191, 36, 0.28);
-      border-radius: 13px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-
-    .mines-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #fde68a;
-      margin-bottom: 10px;
-    }
-
-    .mines-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .mine-tile {
-      height: 58px;
-      border-radius: 10px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: var(--bg-input);
-      color: var(--ink);
-      font-size: 16px;
-      font-weight: 900;
-      cursor: pointer;
-      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .mine-tile:hover:not(:disabled) {
-      border-color: #fbbf24;
-      background: rgba(245, 158, 11, 0.16);
-    }
-
-    .mine-tile.safe {
-      background: rgba(16, 185, 129, 0.22);
-      border-color: var(--emerald-hi);
-      color: var(--emerald-hi);
-    }
-
-    .mine-tile.boom {
-      background: rgba(239, 68, 68, 0.26);
-      border-color: var(--crimson-hi);
-      color: var(--crimson-hi);
-    }
-
     button:disabled {
       opacity: 0.42;
       cursor: not-allowed;
@@ -541,6 +475,7 @@
       min-height: 18px;
     }
 
+    /* قسم رهان المباريات */
     .fixture-card {
       background: var(--bg-surface);
       border: 1px solid var(--line);
@@ -698,8 +633,7 @@
         <div class="brand-group">
           <span class="brand-logo" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="12" cy="12" r="9"></circle>
-              <path d="M13 7l-4 6h5l-1 4 4-6h-5l1-4z"></path>
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
             </svg>
           </span>
           <h1 class="brand-name">Bet&amp;Win</h1>
@@ -709,7 +643,7 @@
       </div>
 
       <p class="subtitle">
-        العملة: <strong>Saxo Frenc (SXF)</strong> — الطائرة تحلق تلقائياً مع فاصل 4 ثوانٍ بين الجولات، ويمكنك فتح الألعاب الأربع أو رهان المباريات.
+        العملة: <strong>Saxo Frenc (SXF)</strong> — الطائرة تحلق تلقائياً مع فاصل 4 ثوانٍ بين الجولات، ويمكنك فتح الألعاب أو رهان المباريات.
       </p>
 
       <div class="toolbar-grid">
@@ -738,17 +672,6 @@
           <span id="openDiceLabel">النرد السريع</span>
         </button>
 
-        <button type="button" class="btn-mines-open" id="openMinesBtn" onclick="togglePanel('mines-panel', 'openMinesLabel', 'لعبة الألغام')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <circle cx="12" cy="12" r="6"></circle>
-            <line x1="12" y1="2" x2="12" y2="6"></line>
-            <line x1="12" y1="18" x2="12" y2="22"></line>
-            <line x1="2" y1="12" x2="6" y2="12"></line>
-            <line x1="18" y1="12" x2="22" y2="12"></line>
-          </svg>
-          <span id="openMinesLabel">لعبة الألغام</span>
-        </button>
-
         <button type="button" class="btn-audio" id="audioToggleBtn" onclick="toggleAudio()">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -759,7 +682,7 @@
       </div>
     </header>
 
-    <!-- قسم لعبة الطائرة -->
+    <!-- قسم لعبة الطائرة (تعمل تلقائياً مع فاصل 4 ثوانٍ بين الجولات) -->
     <section id="crash-panel" class="panel collapsible-panel" aria-label="لعبة الطائرة">
       <div class="panel-head">
         <h2 class="panel-title">كراش الطائرة</h2>
@@ -822,7 +745,7 @@
       <div class="feedback-line" id="penaltyFeedback"></div>
     </section>
 
-    <!-- لعبة النرد السريع (Dice) -->
+    <!-- لعبة إضافية: النرد السريع (Dice) -->
     <section id="dice-panel" class="panel collapsible-panel" aria-label="النرد السريع">
       <div class="panel-head">
         <h2 class="panel-title">النرد السريع (مضاعف 1.92x)</h2>
@@ -845,34 +768,6 @@
       </div>
 
       <div class="feedback-line" id="diceFeedback"></div>
-    </section>
-
-    <!-- لعبة الألغام (Mines 3x3) -->
-    <section id="mines-panel" class="panel collapsible-panel" aria-label="لعبة الألغام">
-      <div class="panel-head">
-        <h2 class="panel-title">لعبة الألغام (2 ألغام)</h2>
-        <button type="button" class="btn-hide" onclick="togglePanel('mines-panel', 'openMinesLabel', 'لعبة الألغام', false)">إخفاء</button>
-      </div>
-
-      <div class="mines-box">
-        <div class="mines-meta">
-          <span>المضاعف الحالي: <strong id="minesMultText">1.00x</strong></span>
-          <span>الربح المحتمل: <strong id="minesPayoutText">0.00 SXF</strong></span>
-        </div>
-        <div class="mines-grid" id="minesGrid"></div>
-      </div>
-
-      <div class="field-wrap" style="margin-bottom: 10px;">
-        <label for="minesStake">مبلغ الجولة (SXF)</label>
-        <input type="number" id="minesStake" class="input-field" value="40" min="1" step="1" />
-      </div>
-
-      <div class="crash-btn-pair">
-        <button type="button" class="btn-takeoff" id="minesStartBtn" onclick="startMinesGame()">بدء جولة جديدة</button>
-        <button type="button" class="btn-cashout" id="minesCashoutBtn" onclick="cashoutMinesGame()" disabled>سحب الأرباح</button>
-      </div>
-
-      <div class="feedback-line" id="minesFeedback"></div>
     </section>
 
     <!-- قسم رهان المباريات -->
@@ -905,10 +800,6 @@
     (() => {
       const CURRENCY = "SXF";
       const INTER_ROUND_SECONDS = 4;
-      const MINES_COUNT = 2;
-      const MINES_TOTAL_CELLS = 9;
-      const MINES_MULTIPLIERS = [1.00, 1.25, 1.60, 2.10, 2.85, 4.00, 6.00];
-
       const tg = window.Telegram?.WebApp;
       if (tg) tg.expand();
 
@@ -926,7 +817,7 @@
       let audioCtx = null;
 
       // حالة الكراش المستمر مع عدّاد 4 ثوانٍ بين الجولات
-      let crashPhase = "countdown";
+      let crashPhase = "countdown"; // "countdown" | "flying" | "crashed"
       let countdownLeft = INTER_ROUND_SECONDS;
       let mult = 1.00;
       let crashAt = 1.00;
@@ -934,12 +825,6 @@
       let activeCrashStake = 0;
       let activeAutoCashout = 0;
       let loopTimer = null;
-
-      // حالة لعبة الألغام
-      let minesActive = false;
-      let minePositions = new Set();
-      let revealedSafeCells = new Set();
-      let currentMinesStake = 0;
 
       const audioToggleBtn = document.getElementById("audioToggleBtn");
       const audioLabel = document.getElementById("audioLabel");
@@ -959,13 +844,6 @@
       const diceNumberEl = document.getElementById("diceNumber");
       const diceStakeEl = document.getElementById("diceStake");
       const diceFeedbackEl = document.getElementById("diceFeedback");
-      const minesGridEl = document.getElementById("minesGrid");
-      const minesMultTextEl = document.getElementById("minesMultText");
-      const minesPayoutTextEl = document.getElementById("minesPayoutText");
-      const minesStakeEl = document.getElementById("minesStake");
-      const minesStartBtn = document.getElementById("minesStartBtn");
-      const minesCashoutBtn = document.getElementById("minesCashoutBtn");
-      const minesFeedbackEl = document.getElementById("minesFeedback");
       const fixturesListEl = document.getElementById("fixturesList");
       const matchStakeEl = document.getElementById("matchStake");
       const matchFeedbackEl = document.getElementById("matchFeedback");
@@ -1452,139 +1330,10 @@
         }
       };
 
-      function getMinesMultiplier(safeCount) {
-        return MINES_MULTIPLIERS[Math.min(safeCount, MINES_MULTIPLIERS.length - 1)];
-      }
-
-      function updateMinesHud() {
-        const m = minesActive ? getMinesMultiplier(revealedSafeCells.size) : 1.00;
-        const potential = minesActive ? Number((currentMinesStake * m).toFixed(2)) : 0;
-        minesMultTextEl.textContent = `${m.toFixed(2)}x`;
-        minesPayoutTextEl.textContent = fmt(potential);
-        minesCashoutBtn.disabled = !(minesActive && revealedSafeCells.size > 0);
-        minesStartBtn.disabled = minesActive;
-        minesStakeEl.disabled = minesActive;
-      }
-
-      function renderMinesBoard(revealAll = false) {
-        minesGridEl.innerHTML = "";
-        for (let i = 0; i < MINES_TOTAL_CELLS; i++) {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "mine-tile";
-          const isMine = minePositions.has(i);
-          const isSafeRevealed = revealedSafeCells.has(i);
-
-          if (isSafeRevealed) {
-            btn.classList.add("safe");
-            btn.textContent = "💎";
-            btn.disabled = true;
-          } else if (revealAll && isMine) {
-            btn.classList.add("boom");
-            btn.textContent = "💣";
-            btn.disabled = true;
-          } else if (revealAll) {
-            btn.textContent = "·";
-            btn.disabled = true;
-          } else {
-            btn.textContent = "?";
-            btn.disabled = !minesActive;
-            btn.onclick = () => selectMineCell(i);
-          }
-          minesGridEl.appendChild(btn);
-        }
-      }
-
-      window.startMinesGame = function () {
-        if (minesActive) return;
-        const stake = Number(minesStakeEl.value);
-        if (!stake || stake <= 0 || stake > balance) {
-          minesFeedbackEl.style.color = "#f87171";
-          minesFeedbackEl.textContent = "مبلغ الجولة غير صالح أو يتجاوز رصيدك.";
-          return;
-        }
-
-        balance -= stake;
-        currentMinesStake = stake;
-        minesActive = true;
-        minePositions = new Set();
-        revealedSafeCells = new Set();
-
-        while (minePositions.size < MINES_COUNT) {
-          minePositions.add(Math.floor(Math.random() * MINES_TOTAL_CELLS));
-        }
-
-        persistState();
-        soundPlaceBet();
-        updateMinesHud();
-        renderMinesBoard(false);
-        minesFeedbackEl.style.color = "#fbbf24";
-        minesFeedbackEl.textContent = "اختر خانة آمنة أو اسحب أرباحك بعد فتح أي خانة.";
-      };
-
-      function selectMineCell(index) {
-        if (!minesActive || revealedSafeCells.has(index)) return;
-
-        if (minePositions.has(index)) {
-          minesActive = false;
-          soundCrash();
-          renderMinesBoard(true);
-          updateMinesHud();
-          minesFeedbackEl.style.color = "#f87171";
-          minesFeedbackEl.textContent = `لغم! خسرت ${fmt(currentMinesStake)} — رصيدك: ${fmt(balance)}`;
-          pushBotPayload({
-            type: "crash_loss",
-            stake: currentMinesStake,
-            crashAt: 1.00,
-            balance
-          });
-          currentMinesStake = 0;
-          return;
-        }
-
-        revealedSafeCells.add(index);
-        soundPulse(1 + revealedSafeCells.size * 0.4);
-        updateMinesHud();
-        renderMinesBoard(false);
-
-        if (revealedSafeCells.size === MINES_TOTAL_CELLS - MINES_COUNT) {
-          window.cashoutMinesGame();
-        } else {
-          minesFeedbackEl.style.color = "#34d399";
-          minesFeedbackEl.textContent = `خانة آمنة! يمكنك السحب الآن أو المتابعة.`;
-        }
-      }
-
-      window.cashoutMinesGame = function () {
-        if (!minesActive || revealedSafeCells.size === 0) return;
-        const m = getMinesMultiplier(revealedSafeCells.size);
-        const payout = Number((currentMinesStake * m).toFixed(2));
-        balance += payout;
-        minesActive = false;
-
-        persistState();
-        soundCashout();
-        renderMinesBoard(true);
-        updateMinesHud();
-
-        minesFeedbackEl.style.color = "#34d399";
-        minesFeedbackEl.textContent = `سحبت ${fmt(payout)} بمضاعف ${m.toFixed(2)}x — رصيدك: ${fmt(balance)}`;
-        pushBotPayload({
-          type: "crash_win",
-          stake: currentMinesStake,
-          multiplier: m,
-          winAmount: payout,
-          balance
-        });
-        currentMinesStake = 0;
-      };
-
       renderAudioState();
       renderCrashHistory();
       renderFixtures();
       renderBetsSlip();
-      renderMinesBoard(false);
-      updateMinesHud();
       persistState();
       loadMatchesJsonIfAvailable();
       beginCountdownPhase();
