@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bet&amp;Win Pro — منصة الرهان والألعاب (SXF)</title>
+  <title>bet&amp;win 340 — منصة الرهان والألعاب (SXF)</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -38,7 +38,7 @@
         radial-gradient(circle at 88% 16%, rgba(16, 185, 129, 0.09), transparent 36%),
         var(--bg-canvas);
       color: var(--ink);
-      padding: 16px 14px 40px;
+      padding: 16px 14px 44px;
     }
 
     .app-shell {
@@ -66,27 +66,32 @@
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 9px;
+      min-width: 0;
     }
 
-    .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #2563eb 0%, #06b6d4 55%, #10b981 100%);
+    .brand-mark {
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9 55%, #10b981);
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
       color: #ffffff;
-      box-shadow: 0 6px 18px rgba(6, 182, 212, 0.28);
+      font-weight: 900;
+      font-size: 13.5px;
+      white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .brand-name {
-      margin: 0;
-      font-size: 19px;
-      font-weight: 800;
+    .brand-num-tag {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      font-variant-numeric: tabular-nums;
     }
 
     .badge-pro {
@@ -98,6 +103,7 @@
       background: rgba(56, 189, 248, 0.14);
       color: var(--sky);
       border: 1px solid rgba(56, 189, 248, 0.3);
+      white-space: nowrap;
     }
 
     .wallet-box {
@@ -110,6 +116,7 @@
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .subtitle {
@@ -138,6 +145,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      white-space: nowrap;
     }
 
     .btn-penalty-open {
@@ -153,6 +161,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      white-space: nowrap;
     }
 
     .btn-dice-open {
@@ -168,10 +177,60 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn-slots-open {
+      padding: 11px 10px;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 11px;
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn-mines-open {
+      padding: 11px 10px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 11px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--sky);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn-an-open {
+      padding: 11px 10px;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 11px;
+      background: var(--bg-surface);
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
     }
 
     .btn-audio {
-      padding: 11px 11px;
+      grid-column: 1 / -1;
+      padding: 10px 11px;
       border-radius: 11px;
       border: 1px solid var(--line);
       background: var(--bg-input);
@@ -190,7 +249,6 @@
       border-color: rgba(248, 113, 113, 0.35);
     }
 
-    /* الأقسام القابلة للفتح والإغلاق */
     .collapsible-panel {
       display: none;
       border-color: var(--line-strong);
@@ -219,9 +277,7 @@
       margin: 0;
       font-size: 15.5px;
       font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      white-space: nowrap;
     }
 
     .btn-hide {
@@ -233,9 +289,9 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
 
-    /* شريط الجولات الأخيرة في لعبة الكراش */
     .history-strip {
       display: flex;
       gap: 6px;
@@ -343,7 +399,7 @@
       border: 1px solid var(--line);
       background: var(--bg-input);
       color: var(--ink);
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
@@ -381,7 +437,133 @@
       cursor: pointer;
     }
 
-    /* لعبة ركلات الترجيح */
+    /* 777 سيارات */
+    .car-slots-box {
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.13), rgba(6, 10, 20, 0.96));
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      border-radius: 13px;
+      padding: 14px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .slots-banner {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fde68a;
+      margin-bottom: 10px;
+    }
+
+    .car-reels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .car-reel {
+      background: var(--bg-input);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 12px;
+      padding: 12px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 90px;
+    }
+
+    .car-emblem {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--sky);
+    }
+
+    .car-name {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .btn-spin-777 {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #1c1000;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    /* الأناليز */
+    .analyzer-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      background: var(--bg-input);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-val {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .analyzer-add-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .btn-mini-add {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: none;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-mini-clear {
+      padding: 10px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      background: rgba(239, 68, 68, 0.14);
+      color: var(--crimson-hi);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* ركلات الترجيح */
     .goal-box {
       background: linear-gradient(180deg, rgba(16, 185, 129, 0.14), rgba(6, 10, 20, 0.94));
       border: 1px solid rgba(52, 211, 153, 0.28);
@@ -407,15 +589,9 @@
       font-weight: 800;
       font-size: 13px;
       cursor: pointer;
-      transition: background 0.14s ease, transform 0.1s ease;
     }
 
-    .zone-btn:hover {
-      background: rgba(37, 99, 235, 0.26);
-      border-color: var(--sky);
-    }
-
-    /* لعبة النرد السريع (Dice) */
+    /* النرد السريع */
     .dice-box {
       background: linear-gradient(180deg, rgba(139, 92, 246, 0.15), rgba(6, 10, 20, 0.95));
       border: 1px solid rgba(167, 139, 250, 0.3);
@@ -462,6 +638,54 @@
       cursor: pointer;
     }
 
+    /* الألغام */
+    .mines-box {
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.12), rgba(6, 10, 20, 0.95));
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: 13px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .mines-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #fde68a;
+      margin-bottom: 10px;
+    }
+
+    .mines-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .mine-tile {
+      height: 56px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: var(--bg-input);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .mine-tile.safe {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: var(--emerald-hi);
+      color: var(--emerald-hi);
+    }
+
+    .mine-tile.boom {
+      background: rgba(239, 68, 68, 0.26);
+      border-color: var(--crimson-hi);
+      color: var(--crimson-hi);
+    }
+
     button:disabled {
       opacity: 0.42;
       cursor: not-allowed;
@@ -475,7 +699,7 @@
       min-height: 18px;
     }
 
-    /* قسم رهان المباريات */
+    /* رهان المباريات */
     .fixture-card {
       background: var(--bg-surface);
       border: 1px solid var(--line);
@@ -518,12 +742,6 @@
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      transition: background 0.14s ease, border-color 0.14s ease;
-    }
-
-    .odd-tile:hover {
-      background: rgba(37, 99, 235, 0.2);
-      border-color: var(--sky);
     }
 
     .odd-code {
@@ -554,6 +772,7 @@
       font-size: 13.5px;
       font-weight: 800;
       color: var(--ink);
+      white-space: nowrap;
     }
 
     .settle-mini-btns {
@@ -627,62 +846,55 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- الهيدر الرئيسي مع اللوغو -->
+    <!-- الهيدر الرئيسي -->
     <header class="panel">
       <div class="top-header">
         <div class="brand-group">
-          <span class="brand-logo" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
-            </svg>
-          </span>
-          <h1 class="brand-name">Bet&amp;Win</h1>
+          <div class="brand-mark">
+            <span>bet&amp;win</span>
+            <span class="brand-num-tag">340</span>
+          </div>
           <span class="badge-pro">SXF</span>
         </div>
         <div class="wallet-box"><span id="balHeader">1000.00</span> SXF</div>
       </div>
 
       <p class="subtitle">
-        العملة: <strong>Saxo Frenc (SXF)</strong> — الطائرة تحلق تلقائياً مع فاصل 4 ثوانٍ بين الجولات، ويمكنك فتح الألعاب أو رهان المباريات.
+        العملة: <strong>Saxo Frenc (SXF)</strong> — الطائرة تحلق تلقائياً مع فاصل 4 ثوانٍ بين الجولات، ويمكنك فتح الألعاب، الأناليز، أو رهان المباريات.
       </p>
 
       <div class="toolbar-grid">
         <button type="button" class="btn-launch" id="openCrashBtn" onclick="togglePanel('crash-panel', 'openCrashLabel', 'لعبة الطائرة')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <path d="M22 2L11 13"></path>
-            <path d="M22 2l-7 20-4-9-9-4 20-7z"></path>
-          </svg>
           <span id="openCrashLabel">لعبة الطائرة</span>
         </button>
 
+        <button type="button" class="btn-slots-open" id="openSlotsBtn" onclick="togglePanel('slots-panel', 'openSlotsLabel', '777 السيارات')">
+          <span id="openSlotsLabel">777 السيارات</span>
+        </button>
+
+        <button type="button" class="btn-an-open" id="openAnalyzerBtn" onclick="togglePanel('analyzer-panel', 'openAnalyzerLabel', 'الأناليز')">
+          <span id="openAnalyzerLabel">الأناليز</span>
+        </button>
+
         <button type="button" class="btn-penalty-open" id="openPenaltyBtn" onclick="togglePanel('penalty-panel', 'openPenaltyLabel', 'ركلات الترجيح')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"></circle>
-            <polyline points="12 7 12 12 15 15"></polyline>
-          </svg>
           <span id="openPenaltyLabel">ركلات الترجيح</span>
         </button>
 
         <button type="button" class="btn-dice-open" id="openDiceBtn" onclick="togglePanel('dice-panel', 'openDiceLabel', 'النرد السريع')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="4"></rect>
-            <circle cx="8.5" cy="8.5" r="1.2"></circle>
-            <circle cx="15.5" cy="15.5" r="1.2"></circle>
-          </svg>
           <span id="openDiceLabel">النرد السريع</span>
         </button>
 
+        <button type="button" class="btn-mines-open" id="openMinesBtn" onclick="togglePanel('mines-panel', 'openMinesLabel', 'لعبة الألغام')">
+          <span id="openMinesLabel">لعبة الألغام</span>
+        </button>
+
         <button type="button" class="btn-audio" id="audioToggleBtn" onclick="toggleAudio()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-          </svg>
           <span id="audioLabel">صوت: مفعل</span>
         </button>
       </div>
     </header>
 
-    <!-- قسم لعبة الطائرة (تعمل تلقائياً مع فاصل 4 ثوانٍ بين الجولات) -->
+    <!-- لعبة الطائرة -->
     <section id="crash-panel" class="panel collapsible-panel" aria-label="لعبة الطائرة">
       <div class="panel-head">
         <h2 class="panel-title">كراش الطائرة</h2>
@@ -721,7 +933,76 @@
       <div class="feedback-line" id="crashFeedback"></div>
     </section>
 
-    <!-- لعبة ركلات الترجيح -->
+    <!-- لعبة 777 بعلامات سيارات عالمية -->
+    <section id="slots-panel" class="panel collapsible-panel" aria-label="777 السيارات">
+      <div class="panel-head">
+        <h2 class="panel-title">777 علامات السيارات</h2>
+        <button type="button" class="btn-hide" onclick="togglePanel('slots-panel', 'openSlotsLabel', '777 السيارات', false)">إخفاء</button>
+      </div>
+
+      <div class="car-slots-box">
+        <div class="slots-banner">3 سيارات متطابقة = 5.00x | سيارتان متطابقتان = 1.60x</div>
+        <div class="car-reels">
+          <div class="car-reel" id="reel0">
+            <span class="car-emblem">BMW</span>
+            <span class="car-name">BMW</span>
+          </div>
+          <div class="car-reel" id="reel1">
+            <span class="car-emblem">MERC</span>
+            <span class="car-name">Mercedes</span>
+          </div>
+          <div class="car-reel" id="reel2">
+            <span class="car-emblem">AUDI</span>
+            <span class="car-name">Audi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-wrap" style="margin-bottom: 10px;">
+        <label for="slotsStake">مبلغ التدوير (SXF)</label>
+        <input type="number" id="slotsStake" class="input-field" value="30" min="1" step="1" />
+      </div>
+
+      <button type="button" class="btn-spin-777" id="spinSlotsBtn" onclick="spinCarSlots()">تدوير 777</button>
+      <div class="feedback-line" id="slotsFeedback"></div>
+    </section>
+
+    <!-- كود الأناليز -->
+    <section id="analyzer-panel" class="panel collapsible-panel" aria-label="الأناليز الإحصائي">
+      <div class="panel-head">
+        <h2 class="panel-title">الأناليز الإحصائي</h2>
+        <button type="button" class="btn-hide" onclick="togglePanel('analyzer-panel', 'openAnalyzerLabel', 'الأناليز', false)">إخفاء</button>
+      </div>
+
+      <div class="history-strip" id="analyzerStrip"></div>
+
+      <div class="analyzer-stats">
+        <div class="stat-card">
+          <div class="stat-label">المتوسط</div>
+          <div class="stat-val" id="anAvg">0.00x</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">فوق 2.00x</div>
+          <div class="stat-val" id="anOver2x" style="color: var(--emerald-hi);">0%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">اقتراح خروج</div>
+          <div class="stat-val" id="anSuggest" style="color: var(--amber);">1.20x</div>
+        </div>
+      </div>
+
+      <div class="analyzer-add-row">
+        <input type="number" id="anManualInput" class="input-field" placeholder="أضف نتيجة مثل 2.40" min="1" step="0.05" />
+        <button type="button" class="btn-mini-add" onclick="addManualCrashToAnalyzer()">إضافة</button>
+        <button type="button" class="btn-mini-clear" onclick="clearAnalyzerHistory()">مسح</button>
+      </div>
+
+      <div class="feedback-line">
+        * أرقام إحصائية لسجل الجولات فقط — كل جولة مستقلة ولا يوجد توقع مضمون للمستقبل.
+      </div>
+    </section>
+
+    <!-- ركلات الترجيح -->
     <section id="penalty-panel" class="panel collapsible-panel" aria-label="ركلات الترجيح">
       <div class="panel-head">
         <h2 class="panel-title">ركلات الترجيح (مضاعف 1.90x)</h2>
@@ -745,7 +1026,7 @@
       <div class="feedback-line" id="penaltyFeedback"></div>
     </section>
 
-    <!-- لعبة إضافية: النرد السريع (Dice) -->
+    <!-- النرد السريع -->
     <section id="dice-panel" class="panel collapsible-panel" aria-label="النرد السريع">
       <div class="panel-head">
         <h2 class="panel-title">النرد السريع (مضاعف 1.92x)</h2>
@@ -768,6 +1049,34 @@
       </div>
 
       <div class="feedback-line" id="diceFeedback"></div>
+    </section>
+
+    <!-- لعبة الألغام -->
+    <section id="mines-panel" class="panel collapsible-panel" aria-label="لعبة الألغام">
+      <div class="panel-head">
+        <h2 class="panel-title">لعبة الألغام (2 ألغام)</h2>
+        <button type="button" class="btn-hide" onclick="togglePanel('mines-panel', 'openMinesLabel', 'لعبة الألغام', false)">إخفاء</button>
+      </div>
+
+      <div class="mines-box">
+        <div class="mines-meta">
+          <span>المضاعف الحالي: <strong id="minesMultText">1.00x</strong></span>
+          <span>الربح المحتمل: <strong id="minesPayoutText">0.00 SXF</strong></span>
+        </div>
+        <div class="mines-grid" id="minesGrid"></div>
+      </div>
+
+      <div class="field-wrap" style="margin-bottom: 10px;">
+        <label for="minesStake">مبلغ الجولة (SXF)</label>
+        <input type="number" id="minesStake" class="input-field" value="40" min="1" step="1" />
+      </div>
+
+      <div class="crash-btn-pair">
+        <button type="button" class="btn-takeoff" id="minesStartBtn" onclick="startMinesGame()">بدء جولة جديدة</button>
+        <button type="button" class="btn-cashout" id="minesCashoutBtn" onclick="cashoutMinesGame()" disabled>سحب الأرباح</button>
+      </div>
+
+      <div class="feedback-line" id="minesFeedback"></div>
     </section>
 
     <!-- قسم رهان المباريات -->
@@ -800,6 +1109,19 @@
     (() => {
       const CURRENCY = "SXF";
       const INTER_ROUND_SECONDS = 4;
+      const MINES_COUNT = 2;
+      const MINES_TOTAL_CELLS = 9;
+      const MINES_MULTIPLIERS = [1.00, 1.25, 1.60, 2.10, 2.85, 4.00, 6.00];
+
+      const CAR_BRANDS = [
+        { code: "BMW", name: "BMW" },
+        { code: "MERC", name: "Mercedes" },
+        { code: "AUDI", name: "Audi" },
+        { code: "PORS", name: "Porsche" },
+        { code: "FERRA", name: "Ferrari" },
+        { code: "TOYO", name: "Toyota" }
+      ];
+
       const tg = window.Telegram?.WebApp;
       if (tg) tg.expand();
 
@@ -810,14 +1132,13 @@
       ];
 
       let fixtures = [...FALLBACK_FIXTURES];
-      let balance = Number(localStorage.getItem("betwin_sxf_balance") || 1000);
-      let betsList = JSON.parse(localStorage.getItem("betwin_sxf_bets") || "[]");
-      let crashHistory = JSON.parse(localStorage.getItem("betwin_sxf_crash_hist") || "[1.85, 3.40, 1.12, 2.65, 4.90]");
-      let soundOn = localStorage.getItem("betwin_sxf_sound") !== "off";
+      let balance = Number(localStorage.getItem("betwin340_bal") || 1000);
+      let betsList = JSON.parse(localStorage.getItem("betwin340_bets") || "[]");
+      let crashHistory = JSON.parse(localStorage.getItem("betwin340_hist") || "[1.85, 3.40, 1.12, 2.65, 4.90, 1.54]");
+      let soundOn = localStorage.getItem("betwin340_sound") !== "off";
       let audioCtx = null;
 
-      // حالة الكراش المستمر مع عدّاد 4 ثوانٍ بين الجولات
-      let crashPhase = "countdown"; // "countdown" | "flying" | "crashed"
+      let crashPhase = "countdown";
       let countdownLeft = INTER_ROUND_SECONDS;
       let mult = 1.00;
       let crashAt = 1.00;
@@ -825,6 +1146,12 @@
       let activeCrashStake = 0;
       let activeAutoCashout = 0;
       let loopTimer = null;
+
+      let minesActive = false;
+      let minePositions = new Set();
+      let revealedSafeCells = new Set();
+      let currentMinesStake = 0;
+      let spinningSlots = false;
 
       const audioToggleBtn = document.getElementById("audioToggleBtn");
       const audioLabel = document.getElementById("audioLabel");
@@ -839,11 +1166,26 @@
       const takeoffBtn = document.getElementById("takeoffBtn");
       const cashoutBtn = document.getElementById("cashoutBtn");
       const crashFeedbackEl = document.getElementById("crashFeedback");
+      const slotsStakeEl = document.getElementById("slotsStake");
+      const spinSlotsBtn = document.getElementById("spinSlotsBtn");
+      const slotsFeedbackEl = document.getElementById("slotsFeedback");
+      const analyzerStripEl = document.getElementById("analyzerStrip");
+      const anAvgEl = document.getElementById("anAvg");
+      const anOver2xEl = document.getElementById("anOver2x");
+      const anSuggestEl = document.getElementById("anSuggest");
+      const anManualInputEl = document.getElementById("anManualInput");
       const penaltyStakeEl = document.getElementById("penaltyStake");
       const penaltyFeedbackEl = document.getElementById("penaltyFeedback");
       const diceNumberEl = document.getElementById("diceNumber");
       const diceStakeEl = document.getElementById("diceStake");
       const diceFeedbackEl = document.getElementById("diceFeedback");
+      const minesGridEl = document.getElementById("minesGrid");
+      const minesMultTextEl = document.getElementById("minesMultText");
+      const minesPayoutTextEl = document.getElementById("minesPayoutText");
+      const minesStakeEl = document.getElementById("minesStake");
+      const minesStartBtn = document.getElementById("minesStartBtn");
+      const minesCashoutBtn = document.getElementById("minesCashoutBtn");
+      const minesFeedbackEl = document.getElementById("minesFeedback");
       const fixturesListEl = document.getElementById("fixturesList");
       const matchStakeEl = document.getElementById("matchStake");
       const matchFeedbackEl = document.getElementById("matchFeedback");
@@ -913,7 +1255,7 @@
       function renderAudioState() {
         audioLabel.textContent = soundOn ? "صوت: مفعل" : "صوت: مكتوم";
         audioToggleBtn.classList.toggle("is-muted", !soundOn);
-        localStorage.setItem("betwin_sxf_sound", soundOn ? "on" : "off");
+        localStorage.setItem("betwin340_sound", soundOn ? "on" : "off");
       }
 
       window.toggleAudio = function () {
@@ -926,9 +1268,9 @@
         balance = Math.max(0, Number(balance.toFixed(2)));
         balHeaderEl.textContent = balance.toFixed(2);
         balMatchesEl.textContent = balance.toFixed(2);
-        localStorage.setItem("betwin_sxf_balance", String(balance));
-        localStorage.setItem("betwin_sxf_bets", JSON.stringify(betsList.slice(-20)));
-        localStorage.setItem("betwin_sxf_crash_hist", JSON.stringify(crashHistory.slice(-12)));
+        localStorage.setItem("betwin340_bal", String(balance));
+        localStorage.setItem("betwin340_bets", JSON.stringify(betsList.slice(-20)));
+        localStorage.setItem("betwin340_hist", JSON.stringify(crashHistory.slice(-30)));
       }
 
       function pushBotPayload(payload) {
@@ -944,7 +1286,10 @@
         const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !panel.classList.contains("is-open");
         panel.classList.toggle("is-open", shouldOpen);
         label.textContent = shouldOpen ? `إغلاق ${defaultText}` : defaultText;
-        if (shouldOpen) getAudioCtx();
+        if (shouldOpen) {
+          getAudioCtx();
+          if (panelId === "analyzer-panel") renderAnalyzer();
+        }
       };
 
       function renderCrashHistory() {
@@ -953,7 +1298,49 @@
           const cls = val >= 2.0 ? "high" : val < 1.3 ? "low" : "";
           return `<span class="history-tag ${cls}">${num}x</span>`;
         }).join("");
+        renderAnalyzer();
       }
+
+      function renderAnalyzer() {
+        if (!crashHistory.length) {
+          analyzerStripEl.innerHTML = `<span class="history-tag">لا توجد جولات بعد</span>`;
+          anAvgEl.textContent = "0.00x";
+          anOver2xEl.textContent = "0%";
+          anSuggestEl.textContent = "1.20x";
+          return;
+        }
+
+        analyzerStripEl.innerHTML = crashHistory.slice(-10).reverse().map(val => {
+          const num = Number(val).toFixed(2);
+          const cls = val >= 2.0 ? "high" : val < 1.3 ? "low" : "";
+          return `<span class="history-tag ${cls}">${num}x</span>`;
+        }).join("");
+
+        const sum = crashHistory.reduce((acc, x) => acc + Number(x), 0);
+        const avg = sum / crashHistory.length;
+        const over2xCount = crashHistory.filter(x => Number(x) >= 2.0).length;
+        const over2xPct = Math.round((over2xCount / crashHistory.length) * 100);
+        const suggested = Math.max(1.15, Math.min(avg * 0.72, 2.30));
+
+        anAvgEl.textContent = `${avg.toFixed(2)}x`;
+        anOver2xEl.textContent = `${over2xPct}%`;
+        anSuggestEl.textContent = `${suggested.toFixed(2)}x`;
+      }
+
+      window.addManualCrashToAnalyzer = function () {
+        const val = Number(anManualInputEl.value);
+        if (!val || val < 1) return;
+        crashHistory.push(Number(val.toFixed(2)));
+        anManualInputEl.value = "";
+        persistState();
+        renderCrashHistory();
+      };
+
+      window.clearAnalyzerHistory = function () {
+        crashHistory = [];
+        persistState();
+        renderCrashHistory();
+      };
 
       function renderBetsSlip() {
         if (!betsList.length) {
@@ -1100,8 +1487,6 @@
           takeoffBtn.textContent = "رهان مفعّل";
         } else if (crashPhase === "countdown") {
           takeoffBtn.textContent = "رهان للجولة القادمة";
-        } else if (crashPhase === "flying") {
-          takeoffBtn.textContent = "دخول جولة حالية";
         } else {
           takeoffBtn.textContent = "دخول رهان";
         }
@@ -1127,7 +1512,7 @@
         crashFeedbackEl.style.color = "#38bdf8";
         crashFeedbackEl.textContent =
           crashPhase === "countdown"
-            ? `تم حجز رهان ${fmt(stake)} — ستقلع الطائرة بعد انتهاء العد التنازلي.`
+            ? `تم حجز رهان ${fmt(stake)} — الإقلاع بعد انتهاء العد التنازلي.`
             : `دخلت الجولة الحالية برهان ${fmt(stake)} — اضغط سحب في الوقت المناسب.`;
       };
 
@@ -1165,8 +1550,8 @@
         multDisplayEl.className = "mult-display state-countdown";
         multDisplayEl.textContent = `${countdownLeft}s`;
         flightCaptionEl.textContent = hasActiveCrashBet
-          ? "العد التنازلي قبل الإقلاع... رهانك جاهز"
-          : "فاصل زمني بين الجولات — يمكنك إدخال رهانك الآن";
+          ? "فاصل 4 ثوانٍ قبل الإقلاع... رهانك جاهز"
+          : "فاصل 4 ثوانٍ بين الجولات — يمكنك إدخال رهانك الآن";
         syncCrashControls();
 
         if (loopTimer) clearInterval(loopTimer);
@@ -1244,6 +1629,89 @@
           }
         }, 100);
       }
+
+      function setReelBrand(idx, brand) {
+        const el = document.getElementById(`reel${idx}`);
+        if (!el) return;
+        el.innerHTML = `
+          <span class="car-emblem">${brand.code}</span>
+          <span class="car-name">${brand.name}</span>
+        `;
+      }
+
+      window.spinCarSlots = function () {
+        if (spinningSlots) return;
+        const stake = Number(slotsStakeEl.value);
+        if (!stake || stake <= 0 || stake > balance) {
+          slotsFeedbackEl.style.color = "#f87171";
+          slotsFeedbackEl.textContent = "مبلغ التدوير غير صالح أو يتجاوز رصيدك.";
+          return;
+        }
+
+        balance -= stake;
+        spinningSlots = true;
+        spinSlotsBtn.disabled = true;
+        persistState();
+        soundPlaceBet();
+        slotsFeedbackEl.style.color = "#fde68a";
+        slotsFeedbackEl.textContent = "جاري تدوير بكرات السيارات...";
+
+        let ticks = 0;
+        const spinTimer = setInterval(() => {
+          ticks += 1;
+          for (let i = 0; i < 3; i++) {
+            const randBrand = CAR_BRANDS[Math.floor(Math.random() * CAR_BRANDS.length)];
+            setReelBrand(i, randBrand);
+          }
+          if (ticks >= 10) {
+            clearInterval(spinTimer);
+            const finalBrands = [
+              CAR_BRANDS[Math.floor(Math.random() * CAR_BRANDS.length)],
+              CAR_BRANDS[Math.floor(Math.random() * CAR_BRANDS.length)],
+              CAR_BRANDS[Math.floor(Math.random() * CAR_BRANDS.length)]
+            ];
+            finalBrands.forEach((b, idx) => setReelBrand(idx, b));
+
+            const codes = finalBrands.map(b => b.code);
+            let multWon = 0;
+            if (codes[0] === codes[1] && codes[1] === codes[2]) {
+              multWon = 5.00;
+            } else if (codes[0] === codes[1] || codes[1] === codes[2] || codes[0] === codes[2]) {
+              multWon = 1.60;
+            }
+
+            if (multWon > 0) {
+              const payout = Number((stake * multWon).toFixed(2));
+              balance += payout;
+              persistState();
+              soundCashout();
+              slotsFeedbackEl.style.color = "#34d399";
+              slotsFeedbackEl.textContent = `تطابق ${codes.join(" • ")} — ربحت ${fmt(payout)} (${multWon.toFixed(2)}x)`;
+              pushBotPayload({
+                type: "crash_win",
+                stake,
+                multiplier: multWon,
+                winAmount: payout,
+                balance
+              });
+            } else {
+              persistState();
+              soundCrash();
+              slotsFeedbackEl.style.color = "#f87171";
+              slotsFeedbackEl.textContent = `النتيجة: ${codes.join(" • ")} — خسرت ${fmt(stake)}`;
+              pushBotPayload({
+                type: "crash_loss",
+                stake,
+                crashAt: 1.00,
+                balance
+              });
+            }
+
+            spinningSlots = false;
+            spinSlotsBtn.disabled = false;
+          }
+        }, 85);
+      };
 
       window.shootPenalty = function (chosenZone) {
         const stake = Number(penaltyStakeEl.value);
@@ -1330,10 +1798,139 @@
         }
       };
 
+      function getMinesMultiplier(safeCount) {
+        return MINES_MULTIPLIERS[Math.min(safeCount, MINES_MULTIPLIERS.length - 1)];
+      }
+
+      function updateMinesHud() {
+        const m = minesActive ? getMinesMultiplier(revealedSafeCells.size) : 1.00;
+        const potential = minesActive ? Number((currentMinesStake * m).toFixed(2)) : 0;
+        minesMultTextEl.textContent = `${m.toFixed(2)}x`;
+        minesPayoutTextEl.textContent = fmt(potential);
+        minesCashoutBtn.disabled = !(minesActive && revealedSafeCells.size > 0);
+        minesStartBtn.disabled = minesActive;
+        minesStakeEl.disabled = minesActive;
+      }
+
+      function renderMinesBoard(revealAll = false) {
+        minesGridEl.innerHTML = "";
+        for (let i = 0; i < MINES_TOTAL_CELLS; i++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mine-tile";
+          const isMine = minePositions.has(i);
+          const isSafeRevealed = revealedSafeCells.has(i);
+
+          if (isSafeRevealed) {
+            btn.classList.add("safe");
+            btn.textContent = "💎";
+            btn.disabled = true;
+          } else if (revealAll && isMine) {
+            btn.classList.add("boom");
+            btn.textContent = "💣";
+            btn.disabled = true;
+          } else if (revealAll) {
+            btn.textContent = "·";
+            btn.disabled = true;
+          } else {
+            btn.textContent = "?";
+            btn.disabled = !minesActive;
+            btn.onclick = () => selectMineCell(i);
+          }
+          minesGridEl.appendChild(btn);
+        }
+      }
+
+      window.startMinesGame = function () {
+        if (minesActive) return;
+        const stake = Number(minesStakeEl.value);
+        if (!stake || stake <= 0 || stake > balance) {
+          minesFeedbackEl.style.color = "#f87171";
+          minesFeedbackEl.textContent = "مبلغ الجولة غير صالح أو يتجاوز رصيدك.";
+          return;
+        }
+
+        balance -= stake;
+        currentMinesStake = stake;
+        minesActive = true;
+        minePositions = new Set();
+        revealedSafeCells = new Set();
+
+        while (minePositions.size < MINES_COUNT) {
+          minePositions.add(Math.floor(Math.random() * MINES_TOTAL_CELLS));
+        }
+
+        persistState();
+        soundPlaceBet();
+        updateMinesHud();
+        renderMinesBoard(false);
+        minesFeedbackEl.style.color = "#fbbf24";
+        minesFeedbackEl.textContent = "اختر خانة آمنة أو اسحب أرباحك بعد فتح أي خانة.";
+      };
+
+      function selectMineCell(index) {
+        if (!minesActive || revealedSafeCells.has(index)) return;
+
+        if (minePositions.has(index)) {
+          minesActive = false;
+          soundCrash();
+          renderMinesBoard(true);
+          updateMinesHud();
+          minesFeedbackEl.style.color = "#f87171";
+          minesFeedbackEl.textContent = `لغم! خسرت ${fmt(currentMinesStake)} — رصيدك: ${fmt(balance)}`;
+          pushBotPayload({
+            type: "crash_loss",
+            stake: currentMinesStake,
+            crashAt: 1.00,
+            balance
+          });
+          currentMinesStake = 0;
+          return;
+        }
+
+        revealedSafeCells.add(index);
+        soundPulse(1 + revealedSafeCells.size * 0.4);
+        updateMinesHud();
+        renderMinesBoard(false);
+
+        if (revealedSafeCells.size === MINES_TOTAL_CELLS - MINES_COUNT) {
+          window.cashoutMinesGame();
+        } else {
+          minesFeedbackEl.style.color = "#34d399";
+          minesFeedbackEl.textContent = `خانة آمنة! يمكنك السحب الآن أو المتابعة.`;
+        }
+      }
+
+      window.cashoutMinesGame = function () {
+        if (!minesActive || revealedSafeCells.size === 0) return;
+        const m = getMinesMultiplier(revealedSafeCells.size);
+        const payout = Number((currentMinesStake * m).toFixed(2));
+        balance += payout;
+        minesActive = false;
+
+        persistState();
+        soundCashout();
+        renderMinesBoard(true);
+        updateMinesHud();
+
+        minesFeedbackEl.style.color = "#34d399";
+        minesFeedbackEl.textContent = `سحبت ${fmt(payout)} بمضاعف ${m.toFixed(2)}x — رصيدك: ${fmt(balance)}`;
+        pushBotPayload({
+          type: "crash_win",
+          stake: currentMinesStake,
+          multiplier: m,
+          winAmount: payout,
+          balance
+        });
+        currentMinesStake = 0;
+      };
+
       renderAudioState();
       renderCrashHistory();
       renderFixtures();
       renderBetsSlip();
+      renderMinesBoard(false);
+      updateMinesHud();
       persistState();
       loadMatchesJsonIfAvailable();
       beginCountdownPhase();
@@ -1341,3 +1938,5 @@
   </script>
 </body>
 </html>
+
+  
